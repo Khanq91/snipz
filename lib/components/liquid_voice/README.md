@@ -6,19 +6,20 @@ kind: composite
 tags: [voice, recording, glass, animation, pill]
 
 # --- TAXONOMY (§2) ---
-paint_source: none
+paint_source: shader
 carriers_verified: []
 carriers_failed: []
 scale_aware: false
 
 # --- PORTABILITY (§3 — files block is script-written, do not hand-edit) ---
-portability: single_file
+portability: folder_with_assets
 entry: liquid_voice.dart
 files:
   - liquid_voice.dart: "entry, public API"
 vendored_from: null
 assets_required: []
-shaders_required: []
+shaders_required:
+  - lib/components/liquid_voice/liquid_voice.frag
 
 # --- CURRENT DEPS (mutable — validate checks THIS) ---
 deps: []
@@ -46,14 +47,16 @@ status: null
 ---
 
 A voice-input pill made of liquid glass — ported from the Pin-UI `LiquidVoice`
-React/WebGL component. All animation is procedural Flutter (no WebGL, no assets).
+React/WebGL component. All animation is procedural Flutter with a runtime fragment shader.
 
 ## Install
 
 Flutter only — no extra pub dependencies.
 
 ```yaml
-# pubspec.yaml: nothing to add
+flutter:
+  shaders:
+    - lib/components/liquid_voice/liquid_voice.frag
 ```
 
 Copy the entire `liquid_voice/` folder into your project and import:
@@ -83,11 +86,7 @@ Cancel or stop can be triggered at any time during recording/processing.
 
 ## Caveats
 
-- **No WebGL / real glass refraction** — the original uses a full two-pass WebGL 2 shader (SDF rounded-box + fresnel bevel). The Flutter port uses `BackdropFilter(blur)` + gradient overlay for the glass effect. This is visually similar but lacks true refractive dispersion and specular glare.
-- **Sky rendered as a rasterised color grid** — the GLSL sky shaders are approximated by sampling a 10×8 Dart color grid each frame and drawing filled rects. This is cheap (no shader program) and smooth enough at runtime; a custom `FragmentProgram` would require `.frag` asset files (not portable — violates vault rule 4).
-- **Waveform is simulated** — identical to the original; no real microphone access is used.
-- **Spring physics** — implemented via Flutter's `SpringSimulation` from `package:flutter/physics.dart`; stiffness/damping values match the original (260/24 for pill, 420/30 for snappy, 260/26 for soft).
-- **Night reveal** — expanding circle from pill center is approximated per-pixel in the sky grid painter. The original uses a smooth GLSL `smoothstep` over distance; the Flutter version does the same math in Dart.
+The fragment shader renders the moving sky and samples it at refracted coordinates along the bevel of the pill. The waveform is simulated. Register the shader under the asset path shown above when copying the component.
 
 ## Changelog
 

@@ -78,6 +78,7 @@ class ThemeSwitchWidget extends StatefulWidget {
 
 class _ThemeSwitchWidgetState extends State<ThemeSwitchWidget> with TickerProviderStateMixin {
   late LiquidTheme _sceneTheme;
+  late LiquidTheme _buttonTheme, _pickerTheme;
   late SwitchEffect _effect;
   bool _busy = false;
 
@@ -96,7 +97,7 @@ class _ThemeSwitchWidgetState extends State<ThemeSwitchWidget> with TickerProvid
   double _buttonSpringAge = double.infinity;
   Ticker? _springTicker;
   Duration? _springTickerLast;
-  double _buttonScale = 1.0;
+  final _buttonScale = ValueNotifier(1.0);
 
   // Pre-planned Diwali
   DiwaliPlan? _preplanned;
@@ -113,7 +114,7 @@ class _ThemeSwitchWidgetState extends State<ThemeSwitchWidget> with TickerProvid
   @override
   void initState() {
     super.initState();
-    _sceneTheme = widget.theme;
+    _sceneTheme = _buttonTheme = _pickerTheme = widget.theme;
     _effect = widget.defaultEffect;
   }
 
@@ -121,7 +122,7 @@ class _ThemeSwitchWidgetState extends State<ThemeSwitchWidget> with TickerProvid
   void didUpdateWidget(ThemeSwitchWidget old) {
     super.didUpdateWidget(old);
     if (old.theme != widget.theme && !_busy) {
-      setState(() => _sceneTheme = widget.theme);
+      setState(() => _sceneTheme = _buttonTheme = _pickerTheme = widget.theme);
     }
     if (!widget.animate) _stopAll();
   }
@@ -131,6 +132,7 @@ class _ThemeSwitchWidgetState extends State<ThemeSwitchWidget> with TickerProvid
     _ticker?.dispose();
     _springTicker?.dispose();
     _fxNotifier.dispose();
+    _buttonScale.dispose();
     super.dispose();
   }
 
@@ -159,19 +161,20 @@ class _ThemeSwitchWidgetState extends State<ThemeSwitchWidget> with TickerProvid
     final double dt = ((elapsed - prev).inMicroseconds / 1e6).clamp(0.0, 0.064);
     _buttonSpringAge += dt;
     final double s = ButtonSpring.scale(_buttonSpringAge);
-    setState(() => _buttonScale = s);
+    _buttonScale.value = s;
     if (_buttonSpringAge > 1.5) {
       _springTicker!.stop();
       _springTickerLast = null;
-      setState(() => _buttonScale = 1.0);
+      _buttonScale.value = 1;
     }
   }
 
   void _onToggle() {
-    if (_busy || !widget.animate) {
+    if (_busy) return;
+    if (!widget.animate) {
       // instant switch when no animation
       final LiquidTheme next = _sceneTheme == LiquidTheme.light ? LiquidTheme.dark : LiquidTheme.light;
-      setState(() => _sceneTheme = next);
+      setState(() => _sceneTheme = _buttonTheme = _pickerTheme = next);
       widget.onThemeChange?.call(next);
       return;
     }
@@ -209,7 +212,7 @@ class _ThemeSwitchWidgetState extends State<ThemeSwitchWidget> with TickerProvid
 
     _runner = runner;
 
-    _ticker = createTicker(_onEffectTick)..start();
+    (_ticker ??= createTicker(_onEffectTick)).start();
   }
 
   void _onEffectTick(Duration elapsed) {
@@ -224,25 +227,30 @@ class _ThemeSwitchWidgetState extends State<ThemeSwitchWidget> with TickerProvid
     final _EffectResult result = runner.tick(_elapsedMs, dt);
     _fxNotifier.value = result.snapshot;
 
-    // Check progressive theme updates on controls
-    for (final _FloodTarget tg in result.floodTargets) {
-      if (!tg.done && result.snapshot.floodCoversPoint(tg.position)) {
-        tg.done = true;
-        // We don't have per-control theme in Flutter widget tree — commit immediately when button is covered
-      }
+    final frame = result.snapshot;
+    final next = runner.next;
+    final buttonCovered = _buttonTheme != next && frame.floodCoversPoint(_btnCenter);
+    // The picker is bottom-aligned with 28 logical pixels of clearance.
+    final pickerHeight = 34 * math.min(1.0, _w / 234);
+    final pickerCovered = _pickerTheme != next &&
+        frame.floodCoversPoint(Offset(_w / 2, _h - 28 - pickerHeight / 2));
+    final commit = result.commit && _sceneTheme != next;
+    if (buttonCovered || pickerCovered || commit) {
+      setState(() {
+        if (buttonCovered || commit) _buttonTheme = next;
+        if (pickerCovered || commit) _pickerTheme = next;
+        if (commit) _sceneTheme = next;
+      });
     }
 
-    if (result.commit) {
+    if (result.finished) {
       _ticker?.stop();
       _lastTick = null;
-      setState(() {
-        _sceneTheme = runner.next;
-        _busy = false;
-      });
+      _busy = false;
       _fxNotifier.value = const _FxSnapshot.empty();
       _runner = null;
-      widget.onThemeChange?.call(runner.next);
     }
+    if (commit) widget.onThemeChange?.call(next);
   }
 
   void _onEffectChanged(SwitchEffect e) {
@@ -263,15 +271,8 @@ class _ThemeSwitchWidgetState extends State<ThemeSwitchWidget> with TickerProvid
     final bool reduced = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
 
     return LayoutBuilder(builder: (context, constraints) {
-      final double containerW = constraints.maxWidth;
-      final double containerH = widget.fill ? constraints.maxHeight : 480.0;
-
-      if (_w != containerW || _h != containerH) {
-        // Schedule after build
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) setState(() { _w = containerW; _h = containerH; });
-        });
-      }
+      _w = constraints.maxWidth;
+      _h = constraints.constrainHeight(widget.fill ? constraints.maxHeight : 480);
 
       final ThemePalette tc = ThemeColors.of(_sceneTheme);
       final Color bg = Color(tc.bg);
@@ -287,14 +288,15 @@ class _ThemeSwitchWidgetState extends State<ThemeSwitchWidget> with TickerProvid
         ),
         clipBehavior: Clip.hardEdge,
         child: _ThemeSwitchContent(
-          sceneTheme: _sceneTheme,
+          buttonTheme: _buttonTheme,
+          pickerTheme: _pickerTheme,
           effect: _effect,
           buttonScale: _buttonScale,
           fxNotifier: _fxNotifier,
           onToggle: reduced ? null : _onToggle,
           onToggleReduced: () {
             final LiquidTheme next = _sceneTheme == LiquidTheme.light ? LiquidTheme.dark : LiquidTheme.light;
-            setState(() => _sceneTheme = next);
+            setState(() => _sceneTheme = _buttonTheme = _pickerTheme = next);
             widget.onThemeChange?.call(next);
           },
           onEffectChanged: _onEffectChanged,
@@ -311,7 +313,8 @@ class _ThemeSwitchWidgetState extends State<ThemeSwitchWidget> with TickerProvid
 
 class _ThemeSwitchContent extends StatelessWidget {
   const _ThemeSwitchContent({
-    required this.sceneTheme,
+    required this.buttonTheme,
+    required this.pickerTheme,
     required this.effect,
     required this.buttonScale,
     required this.fxNotifier,
@@ -321,9 +324,9 @@ class _ThemeSwitchContent extends StatelessWidget {
     required this.isReducedMotion,
   });
 
-  final LiquidTheme sceneTheme;
+  final LiquidTheme buttonTheme, pickerTheme;
   final SwitchEffect effect;
-  final double buttonScale;
+  final ValueNotifier<double> buttonScale;
   final ValueNotifier<_FxSnapshot> fxNotifier;
   final VoidCallback? onToggle;
   final VoidCallback onToggleReduced;
@@ -332,13 +335,14 @@ class _ThemeSwitchContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ThemePalette tc = ThemeColors.of(sceneTheme);
+    final ThemePalette tc = ThemeColors.of(buttonTheme);
+    final picker = ThemeColors.of(pickerTheme);
     final Color btnColor = Color(tc.btn);
     final Color iconColor = Color(tc.icon);
-    final Color segBg = Color(tc.segBg);
-    final Color segThumb = Color(tc.segThumb);
-    final Color segText = Color(tc.segText);
-    final Color segActive = Color(tc.segActive);
+    final Color segBg = Color(picker.segBg);
+    final Color segThumb = Color(picker.segThumb);
+    final Color segText = Color(picker.segText);
+    final Color segActive = Color(picker.segActive);
 
     final VoidCallback effectiveToggle = isReducedMotion ? onToggleReduced : (onToggle ?? onToggleReduced);
 
@@ -358,8 +362,9 @@ class _ThemeSwitchContent extends StatelessWidget {
         // Toggle button (center)
         Align(
           alignment: Alignment.center,
-          child: Transform.scale(
-            scale: buttonScale,
+          child: ValueListenableBuilder<double>(
+            valueListenable: buttonScale,
+            builder: (_, scale, child) => Transform.scale(scale: scale, child: child),
             child: GestureDetector(
               onTap: effectiveToggle,
               child: Container(
@@ -375,12 +380,12 @@ class _ThemeSwitchContent extends StatelessWidget {
                   children: [
                     // Moon (light theme → press for dark)
                     AnimatedOpacity(
-                      opacity: sceneTheme == LiquidTheme.light ? 1 : 0,
+                      opacity: buttonTheme == LiquidTheme.light ? 1 : 0,
                       duration: const Duration(milliseconds: 220),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 450),
                         transformAlignment: Alignment.center,
-                        transform: sceneTheme == LiquidTheme.light
+                        transform: buttonTheme == LiquidTheme.light
                             ? Matrix4.identity()
                             : (Matrix4.rotationZ(-math.pi / 2)..scaleByDouble(0.6, 0.6, 1.0, 1.0)),
                         child: _MoonIcon(color: iconColor),
@@ -388,12 +393,12 @@ class _ThemeSwitchContent extends StatelessWidget {
                     ),
                     // Sun (dark theme → press for light)
                     AnimatedOpacity(
-                      opacity: sceneTheme == LiquidTheme.dark ? 1 : 0,
+                      opacity: buttonTheme == LiquidTheme.dark ? 1 : 0,
                       duration: const Duration(milliseconds: 220),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 450),
                         transformAlignment: Alignment.center,
-                        transform: sceneTheme == LiquidTheme.dark
+                        transform: buttonTheme == LiquidTheme.dark
                             ? Matrix4.identity()
                             : (Matrix4.rotationZ(math.pi / 2)..scaleByDouble(0.6, 0.6, 1.0, 1.0)),
                         child: _SunIcon(color: iconColor),
@@ -630,7 +635,6 @@ class _FxSnapshot {
         diwaliSparks = const [], diwaliRings = const [],
         diwaliMergeK = 1, diwaliIgnition = null, diwaliScale = 1,
         // flood targets
-        floodTargets = const [],
         floodColor = 0,
         bgColor = 0;
 
@@ -652,7 +656,6 @@ class _FxSnapshot {
     required this.diwaliSparks, required this.diwaliRings,
     required this.diwaliMergeK, required this.diwaliIgnition, required this.diwaliScale,
     // common
-    required this.floodTargets,
     required this.floodColor,
     required this.bgColor,
   });
@@ -679,7 +682,6 @@ class _FxSnapshot {
   final double diwaliMergeK, diwaliScale;
   final Spot? diwaliIgnition;
   // common
-  final List<_FloodTarget> floodTargets;
   final int floodColor; // ARGB
   final int bgColor; // ARGB
 
@@ -693,6 +695,8 @@ class _FxSnapshot {
         }
         return false;
       case _FxKind.diwali:
+        final ignition = diwaliIgnition;
+        if (ignition != null && (p - Offset(ignition.x, ignition.y)).distance < puddleBase(ignition, tMs) * diwaliMergeK) return true;
         for (final Star d in diwaliLiveStars) {
           final pos = starPos(d, tMs);
           if (math.sqrt(math.pow(p.dx - pos.x, 2) + math.pow(p.dy - pos.y, 2)) < dotRadius(d, tMs) * diwaliMergeK) return true;
@@ -714,11 +718,6 @@ class _DiwaliRingState {
   _DiwaliRingState(this.x, this.y, this.bornMs, this.r);
 }
 
-class _FloodTarget {
-  final Offset position;
-  bool done;
-  _FloodTarget(this.position) : done = false;
-}
 
 class _FxPainter extends CustomPainter {
   const _FxPainter({required this.snapshot});
@@ -784,7 +783,6 @@ class _FxPainter extends CustomPainter {
     final Color fxColor = Color(s.floodColor);
     // Puddle layer (below drops)
     fill.color = fxColor;
-    canvas.saveLayer(null, Paint());
     for (final Spot p in s.rainPuddles) {
       final double r = puddleBase(p, s.tMs) * s.rainScale;
       fill.color = fxColor;
@@ -794,7 +792,6 @@ class _FxPainter extends CustomPainter {
         canvas.drawCircle(Offset(lx, ly), lr, fill);
       }
     }
-    canvas.restore();
 
     // Rain streaks (above puddles)
     final double tanWind = math.tan(kRainWindDeg * math.pi / 180);
@@ -864,7 +861,7 @@ class _FxPainter extends CustomPainter {
       final pos = starPos(d, s.tMs);
       final double r = dotRadius(d, s.tMs) * s.diwaliMergeK;
       fill.color = fxColor;
-      canvas.drawCircle(Offset(pos.x, pos.y), r.clamp(0.1, 500), fill);
+      canvas.drawCircle(Offset(pos.x, pos.y), math.max(0.1, r), fill);
       if (streaks) {
         final double age = ageMs / 1000;
         const double K = kDiwaliDragK;
@@ -918,8 +915,8 @@ class _FxPainter extends CustomPainter {
 class _EffectResult {
   final _FxSnapshot snapshot;
   final bool commit;
-  final List<_FloodTarget> floodTargets;
-  const _EffectResult({required this.snapshot, required this.commit, required this.floodTargets});
+  final bool finished;
+  const _EffectResult({required this.snapshot, required this.commit, bool? finished}) : finished = finished ?? commit;
 }
 
 abstract class _EffectRunner {
@@ -933,7 +930,6 @@ class _DropletRunner extends _EffectRunner {
   _DropletRunner({required this.next, required this.btnCenter, required this.w, required this.h}) {
     _plan = planDropFall(btnCenter.dy);
     _floodR = math.sqrt(math.pow(math.max(btnCenter.dx, w - btnCenter.dx), 2) + math.pow(math.max(btnCenter.dy, h - btnCenter.dy), 2)) + 2;
-    _floodTargets = [_FloodTarget(btnCenter)];
   }
 
   @override
@@ -942,7 +938,6 @@ class _DropletRunner extends _EffectRunner {
   final double w, h;
   late final DropFallPlan _plan;
   late final double _floodR;
-  late final List<_FloodTarget> _floodTargets;
 
   static const double kFloodMs = 800;
   static const double kSquashMs = kDropSquashMs;
@@ -974,10 +969,9 @@ class _DropletRunner extends _EffectRunner {
           floodX: btnCenter.dx, floodY: btnCenter.dy, floodR: 0, floodR2: 0,
           rainDrops: const [], rainPuddles: const [], rainScale: 1, rainSplashes: const [], rainRings: const [],
           diwaliShells: const [], diwaliLiveStars: const [], diwaliSparks: const [], diwaliRings: const [], diwaliMergeK: 1, diwaliIgnition: null, diwaliScale: 1,
-          floodTargets: _floodTargets, floodColor: color, bgColor: tc.bg,
+          floodColor: color, bgColor: tc.bg,
         ),
         commit: false,
-        floodTargets: _floodTargets,
       );
     }
 
@@ -1013,10 +1007,9 @@ class _DropletRunner extends _EffectRunner {
         floodX: btnCenter.dx, floodY: btnCenter.dy, floodR: curR, floodR2: 0,
         rainDrops: const [], rainPuddles: const [], rainScale: 1, rainSplashes: const [], rainRings: const [],
         diwaliShells: const [], diwaliLiveStars: const [], diwaliSparks: const [], diwaliRings: const [], diwaliMergeK: 1, diwaliIgnition: null, diwaliScale: 1,
-        floodTargets: _floodTargets, floodColor: color, bgColor: tc.bg,
+        floodColor: color, bgColor: tc.bg,
       ),
       commit: done,
-      floodTargets: _floodTargets,
     );
   }
 }
@@ -1026,7 +1019,6 @@ class _DropletRunner extends _EffectRunner {
 class _RainRunner extends _EffectRunner {
   _RainRunner({required this.next, required this.btnCenter, required this.w, required this.h, required math.Random rng}) {
     _plan = planRain(w, h, btnCenter.dx, btnCenter.dy, rng);
-    _floodTargets = [_FloodTarget(btnCenter)];
   }
 
   @override
@@ -1034,7 +1026,6 @@ class _RainRunner extends _EffectRunner {
   final Offset btnCenter;
   final double w, h;
   late final RainPlan _plan;
-  late final List<_FloodTarget> _floodTargets;
 
   final List<SplashParticle> _splashes = [];
   final List<RippleRing> _rings = [];
@@ -1079,16 +1070,16 @@ class _RainRunner extends _EffectRunner {
         ripples: const [],
         floodX: 0, floodY: 0, floodR: 0, floodR2: 0,
         rainDrops: List.unmodifiable(_plan.drops),
-        rainPuddles: List.unmodifiable(_activePuddles),
+        rainPuddles: _revealed ? const [] : List.unmodifiable(_activePuddles),
         rainScale: k,
         rainSplashes: List.unmodifiable(_splashes),
         rainRings: List.unmodifiable(_rings),
         diwaliShells: const [], diwaliLiveStars: const [], diwaliSparks: const [],
         diwaliRings: const [], diwaliMergeK: 1, diwaliIgnition: null, diwaliScale: 1,
-        floodTargets: _floodTargets, floodColor: color, bgColor: tc.bg,
+        floodColor: color, bgColor: tc.bg,
       ),
-      commit: done,
-      floodTargets: _floodTargets,
+      commit: _revealed,
+      finished: done,
     );
   }
 
@@ -1118,9 +1109,7 @@ class _RainRunner extends _EffectRunner {
 // ── Diwali ───────────────────────────────────────────────────────────────────
 
 class _DiwaliRunner extends _EffectRunner {
-  _DiwaliRunner({required this.next, required this.plan, required this.btnCenter, required this.w, required this.h, required math.Random rng}) : _rng = rng {
-    _floodTargets = [_FloodTarget(btnCenter)];
-  }
+  _DiwaliRunner({required this.next, required this.plan, required this.btnCenter, required this.w, required this.h, required math.Random rng}) : _rng = rng;
 
   @override
   final LiquidTheme next;
@@ -1128,7 +1117,6 @@ class _DiwaliRunner extends _EffectRunner {
   final Offset btnCenter;
   final double w, h;
   final math.Random _rng;
-  late final List<_FloodTarget> _floodTargets;
 
   final List<Star> _liveStars = [];
   final List<DiwaliSpark> _sparks = [];
@@ -1201,10 +1189,9 @@ class _DiwaliRunner extends _EffectRunner {
         diwaliMergeK: k,
         diwaliIgnition: plan.ignition,
         diwaliScale: plan.scale,
-        floodTargets: _floodTargets, floodColor: color, bgColor: tc.bg,
+        floodColor: color, bgColor: tc.bg,
       ),
       commit: done,
-      floodTargets: _floodTargets,
     );
   }
 }

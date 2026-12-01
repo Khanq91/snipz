@@ -116,6 +116,7 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
 
   // vertical breathe on send
   double _pillY = 0;
+  double _breathStart = -1;
 
   // ── machine state ────────────────────────────────────────────────────────
   _VoiceState _state = _VoiceState.idle;
@@ -128,7 +129,15 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
   Duration _waveLast = Duration.zero;
 
   // ── jelly squash ─────────────────────────────────────────────────────────
-  double _pillWPrev = _idleW;
+  double _sceneWidth = _openW + 24;
+  ui.FragmentShader? _glass;
+  Future<void> _loadGlass() async {
+    final program = await ui.FragmentProgram.fromAsset(
+      'lib/components/liquid_voice/liquid_voice.frag',
+    );
+    if (mounted) setState(() => _glass = program.fragmentShader());
+  }
+
   double _squash = 0;
 
   @override
@@ -145,14 +154,19 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
     _pillH = AnimationController.unbounded(vsync: this, value: _idleH);
 
     // ── sky ticker ────────────────────────────────────────────────────────
-    _skyTicker = createTicker(_onSkyTick)..start();
+    _loadGlass();
+    _skyTicker = createTicker(_onSkyTick);
+    if (widget.animate) _skyTicker.start();
 
     // ── reveal ────────────────────────────────────────────────────────────
     final dark0 = widget.theme == LiquidVoiceTheme.dark ? 1.0 : 0.0;
     _revealFrom = dark0;
     _revealTo = dark0;
     _revealR = 1e6; // start fully revealed
-    _revealAnim = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
+    _revealAnim = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 900),
+    );
     _revealAnim.addListener(() {
       _revealR = _revealAnim.value * _revealMaxR;
     });
@@ -161,23 +175,43 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
     _waveTicker = createTicker(_onWaveTick);
 
     // ── control animators ─────────────────────────────────────────────────
-    _micOpacity = AnimationController(vsync: this, duration: const Duration(milliseconds: 220))
-      ..value = 0;
-    _cancelOpacity = AnimationController(vsync: this, duration: const Duration(milliseconds: 180))
-      ..value = 0;
-    _actionOpacity = AnimationController(vsync: this, duration: const Duration(milliseconds: 180))
-      ..value = 0;
-    _dotsOpacity = AnimationController(vsync: this, duration: const Duration(milliseconds: 180))
-      ..value = 0;
-    _doneOpacity = AnimationController(vsync: this, duration: const Duration(milliseconds: 180))
-      ..value = 0;
-    _checkAnim = AnimationController(vsync: this, duration: const Duration(milliseconds: 400))
-      ..value = 0;
-    _stopIcoOpacity = AnimationController(vsync: this, duration: const Duration(milliseconds: 180))
-      ..value = 0;
-    _spinner = AnimationController(vsync: this, duration: const Duration(milliseconds: 900))
-      ..repeat();
+    _micOpacity = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 220),
+    )..value = 0;
+    _cancelOpacity = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 180),
+    )..value = 0;
+    _actionOpacity = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 180),
+    )..value = 0;
+    _dotsOpacity = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 180),
+    )..value = 0;
+    _doneOpacity = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 180),
+    )..value = 0;
+    _checkAnim = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 400),
+    )..value = 0;
+    _stopIcoOpacity = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 180),
+    )..value = 0;
+    _spinner = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 900),
+    );
 
+    if (!widget.animate) {
+      _micOpacity.value = 1;
+      return;
+    }
     // Entrance: pill grows from small
     _pillW.value = 16;
     _pillH.value = 16;
@@ -197,6 +231,8 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
     }
     if (old.animate != widget.animate) {
       if (widget.animate) {
+        _waveLast = Duration.zero;
+        _skyLast = Duration.zero;
         _skyTicker.start();
         if (_waveLive) _waveTicker.start();
       } else {
@@ -208,6 +244,7 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
 
   @override
   void dispose() {
+    _glass?.dispose();
     _micIntroTimer?.cancel();
     _skyTicker.dispose();
     _waveTicker.dispose();
@@ -236,6 +273,8 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
         : math.min((elapsed - _skyLast).inMicroseconds / 1e6, 0.064);
     _skyLast = elapsed;
     _elapsedSky += dt;
+    final phase = ((_elapsedSky - _breathStart) / 0.45).clamp(0.0, 1.0);
+    _pillY = 2.5 * Curves.easeOut.transform(1 - (2 * phase - 1).abs());
 
     // drive pill springs
     _tickPillSpring(dt);
@@ -266,7 +305,8 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
     final syll = 0.55 + 0.45 * math.sin(t * 5.3) * math.sin(t * 1.7 + 1);
     final pause = math.sin(t * 0.9) > 0.82 ? 0.25 : 1.0;
     for (int i = 0; i < _bars; i++) {
-      final n = 0.5 + 0.5 * math.sin(t * 9 + i * 1.9) * math.cos(t * 4.1 - i * 0.7);
+      final n =
+          0.5 + 0.5 * math.sin(t * 9 + i * 1.9) * math.cos(t * 4.1 - i * 0.7);
       final v = math.max(0.12, syll * pause * (0.35 + 0.65 * n));
       _barLevels[i] += (v - _barLevels[i]) * 0.22;
     }
@@ -277,9 +317,26 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
   // Spring helpers
   // ─────────────────────────────────────────────────────────────────────────
 
-  void _drivePillTo(double w, double h, {double stiffness = 260, double damping = 24}) {
-    _pillWDrive = _SpringDrive(from: _pillW.value, to: w, velocity: _pillWDrive?.velocity ?? 0, stiffness: stiffness, damping: damping);
-    _pillHDrive = _SpringDrive(from: _pillH.value, to: h, velocity: _pillHDrive?.velocity ?? 0, stiffness: stiffness, damping: damping);
+  void _drivePillTo(
+    double w,
+    double h, {
+    double stiffness = 260,
+    double damping = 24,
+  }) {
+    _pillWDrive = _SpringDrive(
+      from: _pillW.value,
+      to: w,
+      velocity: _pillWDrive?.velocity ?? 0,
+      stiffness: stiffness,
+      damping: damping,
+    );
+    _pillHDrive = _SpringDrive(
+      from: _pillH.value,
+      to: h,
+      velocity: _pillHDrive?.velocity ?? 0,
+      stiffness: stiffness,
+      damping: damping,
+    );
   }
 
   void _tickPillSpring(double dt) {
@@ -295,8 +352,7 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
     }
 
     // compute squash from velocity
-    final wVel = _pillW.value - _pillWPrev;
-    _pillWPrev = _pillW.value;
+    final wVel = _pillWDrive?.velocity ?? 0;
     _squash = (wVel / 5200 * 1.0).clamp(-0.14, 0.14);
   }
 
@@ -311,11 +367,23 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
     }
   }
 
-  void _driveBarIn(int i, double target, {double delay = 0, double stiffness = 260, double damping = 26}) {
-    // delay handled via Future
+  void _driveBarIn(
+    int i,
+    double target, {
+    double delay = 0,
+    double stiffness = 260,
+    double damping = 26,
+  }) {
+    final token = _token;
     Future<void>.delayed(Duration(milliseconds: (delay * 1000).round()), () {
-      if (!mounted) return;
-      _barInDrives[i] = _SpringDrive(from: _barIn[i], to: target, velocity: _barInDrives[i]?.velocity ?? 0, stiffness: stiffness, damping: damping);
+      if (!mounted || token != _token) return;
+      _barInDrives[i] = _SpringDrive(
+        from: _barIn[i],
+        to: target,
+        velocity: _barInDrives[i]?.velocity ?? 0,
+        stiffness: stiffness,
+        damping: damping,
+      );
     });
   }
 
@@ -325,6 +393,12 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
 
   void _setTheme(bool isDark) {
     final target = isDark ? 1.0 : 0.0;
+    if (!widget.animate) {
+      _revealAnim.stop();
+      _revealFrom = _revealTo = target;
+      _revealR = _revealMaxR;
+      return;
+    }
     if (target == _revealTo) return;
     final p = (_revealR / _revealMaxR).clamp(0.0, 1.0);
     _revealFrom = _revealFrom + (_revealTo - _revealFrom) * p;
@@ -343,17 +417,38 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
   static int _fromCentreVal(int i) => (i - (_bars - 1) / 2).abs().round();
 
   void _open() {
-    if (_state != _VoiceState.idle) return;
+    if (!widget.animate || _state != _VoiceState.idle) return;
+    final token = ++_token;
     _state = _VoiceState.recording;
     _startedAt = DateTime.now();
 
-    _micOpacity.animateTo(0, duration: const Duration(milliseconds: 160), curve: Curves.easeIn);
+    _micOpacity.animateTo(
+      0,
+      duration: const Duration(milliseconds: 160),
+      curve: Curves.easeIn,
+    );
 
-    _drivePillTo(_openW, _openH);
+    _drivePillTo((_sceneWidth - 24).clamp(260, _openW), _openH);
 
     _stopIcoOpacity.value = 0;
-    _cancelOpacity.animateTo(1, duration: const Duration(milliseconds: 220), curve: Curves.easeOut);
-    _actionOpacity.animateTo(1, duration: const Duration(milliseconds: 220), curve: Curves.easeOut);
+    Future<void>.delayed(const Duration(milliseconds: 120), () {
+      if (mounted && _state != _VoiceState.idle && token == _token) {
+        _cancelOpacity.animateTo(
+          1,
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+    Future<void>.delayed(const Duration(milliseconds: 180), () {
+      if (mounted && _state != _VoiceState.idle && token == _token) {
+        _actionOpacity.animateTo(
+          1,
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOut,
+        );
+      }
+    });
 
     for (int i = 0; i < _bars; i++) {
       _barLevels[i] = 0.2;
@@ -363,7 +458,7 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
     _waveLive = true;
     _waveLast = Duration.zero;
     _waveT = 0;
-    if (widget.animate) _waveTicker.start();
+    if (widget.animate && !_waveTicker.isActive) _waveTicker.start();
   }
 
   void _cancel() {
@@ -374,17 +469,28 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
   }
 
   void _closeToIdle() {
+    _spinner.stop();
     _state = _VoiceState.idle;
     _cancelOpacity.animateTo(0, duration: const Duration(milliseconds: 160));
     _actionOpacity.animateTo(0, duration: const Duration(milliseconds: 160));
-    _dotsOpacity.animateTo(0, duration: const Duration(milliseconds: 160));
-    _doneOpacity.animateTo(0, duration: const Duration(milliseconds: 160));
+    unawaited(
+      _dotsOpacity.animateTo(0, duration: const Duration(milliseconds: 160)),
+    );
+    unawaited(
+      _doneOpacity.animateTo(0, duration: const Duration(milliseconds: 160)),
+    );
     _checkAnim.value = 0;
     for (int i = 0; i < _bars; i++) {
-      _barInDrives[i] = _SpringDrive(from: _barIn[i], to: 0, velocity: 0, stiffness: 260, damping: 26);
+      _barInDrives[i] = _SpringDrive(
+        from: _barIn[i],
+        to: 0,
+        velocity: 0,
+        stiffness: 260,
+        damping: 26,
+      );
     }
     Future<void>.delayed(const Duration(milliseconds: 160), () {
-      if (!mounted) return;
+      if (!mounted || _state != _VoiceState.idle) return;
       _waveLive = false;
       _waveTicker.stop();
     });
@@ -395,7 +501,11 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
     });
     Future<void>.delayed(const Duration(milliseconds: 180), () {
       if (!mounted || _state != _VoiceState.idle) return;
-      _micOpacity.animateTo(1, duration: const Duration(milliseconds: 220), curve: Curves.easeOut);
+      _micOpacity.animateTo(
+        1,
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOut,
+      );
     });
   }
 
@@ -404,12 +514,14 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
     final t = ++_token;
     _state = _VoiceState.processing;
 
-    final dur = _startedAt != null ? DateTime.now().difference(_startedAt!) : Duration.zero;
+    final dur = _startedAt != null
+        ? DateTime.now().difference(_startedAt!)
+        : Duration.zero;
     widget.onSend?.call(dur);
 
     // breathe: subtle Y wobble
     setState(() => _pillY = 0);
-    _animatePillY();
+    _breathStart = _elapsedSky;
 
     // bars gather toward center then fade
     final max = (_bars - 1) / 2;
@@ -417,38 +529,39 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
       final delay = (max - _fromCentreVal(i)) * 0.012;
       _driveBarIn(i, 0, delay: delay, stiffness: 400, damping: 30);
     }
-    await Future<void>.delayed(const Duration(milliseconds: 280));
+    await Future<void>.delayed(const Duration(milliseconds: 304));
     if (_token != t || !mounted) return;
 
     _waveLive = false;
     _waveTicker.stop();
-    await _dotsOpacity.animateTo(1, duration: const Duration(milliseconds: 180));
-    await _stopIcoOpacity.animateTo(1, duration: const Duration(milliseconds: 180));
+    unawaited(_spinner.repeat());
+    unawaited(
+      _dotsOpacity.animateTo(1, duration: const Duration(milliseconds: 180)),
+    );
+    unawaited(
+      _stopIcoOpacity.animateTo(1, duration: const Duration(milliseconds: 180)),
+    );
     _actionOpacity.value = 1;
 
     await Future<void>.delayed(const Duration(milliseconds: 2600));
     if (_token != t || !mounted) return;
 
     _state = _VoiceState.done;
-    await _dotsOpacity.animateTo(0, duration: const Duration(milliseconds: 180));
-    await _doneOpacity.animateTo(1, duration: const Duration(milliseconds: 180));
+    _spinner.stop();
+    unawaited(
+      _dotsOpacity.animateTo(0, duration: const Duration(milliseconds: 180)),
+    );
+    unawaited(
+      _doneOpacity.animateTo(1, duration: const Duration(milliseconds: 180)),
+    );
     Future<void>.delayed(const Duration(milliseconds: 80), () {
-      if (!mounted) return;
+      if (!mounted || t != _token) return;
       _checkAnim.forward(from: 0);
     });
 
     await Future<void>.delayed(const Duration(milliseconds: 900));
     if (_token != t || !mounted) return;
     _closeToIdle();
-  }
-
-  void _animatePillY() async {
-    for (int i = 0; i < 3; i++) {
-      if (!mounted) return;
-      setState(() => _pillY = i == 1 ? 2.5 : 0);
-      await Future<void>.delayed(const Duration(milliseconds: 150));
-    }
-    if (mounted) setState(() => _pillY = 0);
   }
 
   void _onAction() {
@@ -476,9 +589,14 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
     // Sky background + pill overlay
     final Widget body = LayoutBuilder(
       builder: (context, constraints) {
-        _revealMaxR = math.sqrt(constraints.maxWidth * constraints.maxWidth +
-                constraints.maxHeight * constraints.maxHeight) /
-            2 + 90;
+        _sceneWidth = constraints.maxWidth;
+        _revealMaxR =
+            math.sqrt(
+                  constraints.maxWidth * constraints.maxWidth +
+                      constraints.maxHeight * constraints.maxHeight,
+                ) /
+                2 +
+            90;
 
         final cx = constraints.maxWidth / 2;
         final cy = constraints.maxHeight / 2 + _pillY;
@@ -488,14 +606,18 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
             // Sky background
             Positioned.fill(
               child: CustomPaint(
-                painter: _SkyPainter(
-                  t: _elapsedSky * 0.06,
-                  revealFrom: _revealFrom,
-                  revealTo: _revealTo,
-                  revealR: _revealR,
-                  revealCenter: Offset(cx, cy),
-                  feather: 90,
-                  isDark: isDark,
+                painter: _GlassPainter(
+                  _glass,
+                  Rect.fromCenter(
+                    center: Offset(cx, cy),
+                    width: visW,
+                    height: visH,
+                  ),
+                  _elapsedSky,
+                  _revealFrom,
+                  _revealTo,
+                  _revealR,
+                  View.of(context).devicePixelRatio,
                 ),
               ),
             ),
@@ -505,34 +627,32 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
               top: cy - visH / 2,
               width: visW,
               height: visH,
-              child: _GlassPill(
+              child: _PillContents(
+                state: _state,
+                bars: _bars,
+                barLevels: _barLevels,
+                barIn: _barIn,
+                micOpacity: _micOpacity,
+                cancelOpacity: _cancelOpacity,
+                actionOpacity: _actionOpacity,
+                dotsOpacity: _dotsOpacity,
+                doneOpacity: _doneOpacity,
+                checkProgress: _checkAnim.value,
+                stopProgress: _stopIcoOpacity.value,
+                spinAngle: _spinner.value * 2 * math.pi,
+                micScale: _micScale.value,
+                cancelScale: _cancelScale.value,
+                actionScale: _actionScale.value,
                 isDark: isDark,
-                child: _PillContents(
-                  bars: _bars,
-                  barLevels: _barLevels,
-                  barIn: _barIn,
-                  micOpacity: _micOpacity,
-                  cancelOpacity: _cancelOpacity,
-                  actionOpacity: _actionOpacity,
-                  dotsOpacity: _dotsOpacity,
-                  doneOpacity: _doneOpacity,
-                  checkProgress: _checkAnim.value,
-                  showStop: _stopIcoOpacity.value > 0.5,
-                  spinAngle: _spinner.value * 2 * math.pi,
-                  micScale: _micScale.value,
-                  cancelScale: _cancelScale.value,
-                  actionScale: _actionScale.value,
-                  isDark: isDark,
-                  onMic: _open,
-                  onCancel: _cancel,
-                  onAction: _onAction,
-                  onMicPressDown: () => _micScale.target = 0.92,
-                  onMicPressUp: () => _micScale.target = 1.0,
-                  onCancelPressDown: () => _cancelScale.target = 0.92,
-                  onCancelPressUp: () => _cancelScale.target = 1.0,
-                  onActionPressDown: () => _actionScale.target = 0.92,
-                  onActionPressUp: () => _actionScale.target = 1.0,
-                ),
+                onMic: _open,
+                onCancel: _cancel,
+                onAction: _onAction,
+                onMicPressDown: () => _micScale.target = 0.92,
+                onMicPressUp: () => _micScale.target = 1.0,
+                onCancelPressDown: () => _cancelScale.target = 0.92,
+                onCancelPressUp: () => _cancelScale.target = 1.0,
+                onActionPressDown: () => _actionScale.target = 0.92,
+                onActionPressUp: () => _actionScale.target = 1.0,
               ),
             ),
           ],
@@ -545,10 +665,7 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
     } else {
       return AspectRatio(
         aspectRatio: 16 / 10,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(14),
-          child: body,
-        ),
+        child: ClipRRect(borderRadius: BorderRadius.circular(14), child: body),
       );
     }
   }
@@ -558,175 +675,65 @@ class _LiquidVoiceWidgetState extends State<LiquidVoiceWidget>
 // Sky painter (deterministic sum-of-sines sky)
 // ─────────────────────────────────────────────────────────────────────────────
 
-class _SkyPainter extends CustomPainter {
-  const _SkyPainter({
-    required this.t,
-    required this.revealFrom,
-    required this.revealTo,
-    required this.revealR,
-    required this.revealCenter,
-    required this.feather,
-    required this.isDark,
-  });
-
-  final double t;
-  final double revealFrom;
-  final double revealTo;
-  final double revealR;
-  final Offset revealCenter;
-  final double feather;
-  final bool isDark;
-
-  /// Approximate the GLSL day() sky — 4 radial/linear blends.
-  Color _day(double x, double y) {
-    // base: deep sky blue
-    final b0 = _smoothstep(0.85, 0.05, y + 0.18 * math.sin(x * 2.4 + t) - 0.1 * x);
-    var r = _lerp(0.080, 0.020, b0);
-    var g = _lerp(0.430, 0.290, b0);
-    var b = _lerp(0.800, 0.690, b0);
-
-    // horizon haze
-    final b1 = _smoothstep(0.38, 1.05, x + 0.22 * y + 0.04 * math.sin(t * 1.7 + y * 3.0));
-    r = _lerp(r, 0.250, b1);
-    g = _lerp(g, 0.700, b1);
-    b = _lerp(b, 0.900, b1);
-
-    // top-left cloud
-    final d1 = _len2(x - (-0.06), (y - 1.08) * 1.25);
-    final b2 = 0.95 * _smoothstep(0.62, 0.0, d1);
-    r = _lerp(r, 0.800, b2); g = _lerp(g, 0.890, b2); b = _lerp(b, 0.950, b2);
-
-    // right cloud
-    final d2 = _len2(x - 1.06, y - (-0.02));
-    final b3 = 0.55 * _smoothstep(0.55, 0.0, d2);
-    r = _lerp(r, 0.620, b3); g = _lerp(g, 0.880, b3); b = _lerp(b, 0.980, b3);
-
-    return Color.fromARGB(255, (r * 255).round().clamp(0, 255),
-        (g * 255).round().clamp(0, 255), (b * 255).round().clamp(0, 255));
-  }
-
-  /// Approximate the GLSL night() sky.
-  Color _night(double x, double y) {
-    final b0 = _smoothstep(0.85, 0.05, y + 0.18 * math.sin(x * 2.4 + t) - 0.1 * x);
-    var r = _lerp(0.035, 0.012, b0);
-    var g = _lerp(0.075, 0.030, b0);
-    var b = _lerp(0.190, 0.095, b0);
-
-    final b1 = _smoothstep(0.42, 1.08, x + 0.22 * y + 0.04 * math.sin(t * 1.7 + y * 3.0));
-    r = _lerp(r, 0.030, b1); g = _lerp(g, 0.230, b1); b = _lerp(b, 0.380, b1);
-
-    final d1 = _len2(x - (-0.06), (y - 1.08) * 1.25);
-    final b2 = 0.80 * _smoothstep(0.60, 0.0, d1);
-    r = _lerp(r, 0.140, b2); g = _lerp(g, 0.230, b2); b = _lerp(b, 0.420, b2);
-
-    final d2 = _len2(x - 1.06, y - (-0.02));
-    final b3 = 0.45 * _smoothstep(0.55, 0.0, d2);
-    r = _lerp(r, 0.100, b3); g = _lerp(g, 0.420, b3); b = _lerp(b, 0.620, b3);
-
-    return Color.fromARGB(255, (r * 255).round().clamp(0, 255),
-        (g * 255).round().clamp(0, 255), (b * 255).round().clamp(0, 255));
-  }
-
-  static double _smoothstep(double edge0, double edge1, double x) {
-    final t = ((x - edge0) / (edge1 - edge0)).clamp(0.0, 1.0);
-    return t * t * (3 - 2 * t);
-  }
-
-  static double _lerp(double a, double b, double t) => a + (b - a) * t;
-  static double _len2(double dx, double dy) => math.sqrt(dx * dx + dy * dy);
+class _GlassPainter extends CustomPainter {
+  const _GlassPainter(
+    this.shader,
+    this.rect,
+    this.time,
+    this.from,
+    this.to,
+    this.radius,
+    this.dpr,
+  );
+  final ui.FragmentShader? shader;
+  final Rect rect;
+  final double time, from, to, radius, dpr;
 
   @override
   void paint(Canvas canvas, Size size) {
-    // We sample a grid of colors to build a reasonable gradient.
-    // For performance we use a small grid and draw rects — 8×8 is plenty for
-    // a soft sky gradient.
-    const cols = 10;
-    const rows = 8;
-    final cw = size.width / cols;
-    final ch = size.height / rows;
-
-    for (int row = 0; row < rows; row++) {
-      for (int col = 0; col < cols; col++) {
-        final nx = col / (cols - 1); // 0..1
-        final ny = row / (rows - 1); // 0..1
-
-        final dayColor = _day(nx, ny);
-        final nightColor = _night(nx, ny);
-
-        // reveal blend: how dark is this pixel
-        final px = col * cw + cw / 2;
-        final py = row * ch + ch / 2;
-        final dist = (Offset(px, py) - revealCenter).distance;
-        final m = 1.0 - _smoothstep(revealR - feather, revealR, dist);
-        final dark = revealFrom + (revealTo - revealFrom) * m;
-
-        final color = Color.lerp(dayColor, nightColor, dark.clamp(0.0, 1.0))!;
-        canvas.drawRect(
-          Rect.fromLTWH(col * cw, row * ch, cw + 1, ch + 1),
-          Paint()..color = color,
-        );
-      }
+    final glass = shader;
+    if (glass == null) {
+      canvas.drawColor(
+        Color.lerp(const Color(0xff2889c9), const Color(0xff101e40), to)!,
+        BlendMode.srcOver,
+      );
+      return;
     }
+    final values = [
+      size.width,
+      size.height,
+      rect.center.dx,
+      rect.center.dy,
+      rect.width / 2,
+      rect.height / 2,
+      time,
+      from,
+      to,
+      radius,
+      from + (to - from) * (radius / 180).clamp(0.0, 1.0),
+      dpr,
+    ];
+    for (int i = 0; i < values.length; i++) {
+      glass.setFloat(i, values[i]);
+    }
+    canvas.drawRect(Offset.zero & size, Paint()..shader = glass);
   }
 
   @override
-  bool shouldRepaint(_SkyPainter old) => true;
+  bool shouldRepaint(_GlassPainter old) =>
+      shader != old.shader ||
+      rect != old.rect ||
+      time != old.time ||
+      from != old.from ||
+      to != old.to ||
+      radius != old.radius ||
+      dpr != old.dpr;
 }
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Glass pill
-// ─────────────────────────────────────────────────────────────────────────────
-
-class _GlassPill extends StatelessWidget {
-  const _GlassPill({required this.isDark, required this.child});
-  final bool isDark;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(999),
-      child: BackdropFilter(
-        filter: ui.ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(999),
-            color: isDark
-                ? const Color(0x28a0dcff) // rgb(120 160 220 / 0.16) approx
-                : const Color(0x59a0d7fa), // rgb(160 215 250 / 0.35) approx
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: isDark
-                  ? const [Color(0x33b2ccff), Color(0x1a4466aa)]
-                  : const [Color(0x55b8e0f7), Color(0x2266aadd)],
-            ),
-            border: Border.all(
-              color: isDark ? const Color(0x47ffffff) : const Color(0x80ffffff),
-              width: 1.0,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: const Color(0x5900143c),
-                blurRadius: 30,
-                offset: const Offset(0, 14),
-                spreadRadius: -12,
-              ),
-            ],
-          ),
-          child: child,
-        ),
-      ),
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Pill contents (mic, bars, cancel, action, dots, done)
-// ─────────────────────────────────────────────────────────────────────────────
 
 class _PillContents extends StatelessWidget {
+  final _VoiceState state;
   const _PillContents({
+    required this.state,
     required this.bars,
     required this.barLevels,
     required this.barIn,
@@ -736,7 +743,7 @@ class _PillContents extends StatelessWidget {
     required this.dotsOpacity,
     required this.doneOpacity,
     required this.checkProgress,
-    required this.showStop,
+    required this.stopProgress,
     required this.spinAngle,
     required this.micScale,
     required this.cancelScale,
@@ -762,7 +769,7 @@ class _PillContents extends StatelessWidget {
   final AnimationController dotsOpacity;
   final AnimationController doneOpacity;
   final double checkProgress;
-  final bool showStop;
+  final double stopProgress;
   final double spinAngle;
   final double micScale;
   final double cancelScale;
@@ -779,18 +786,23 @@ class _PillContents extends StatelessWidget {
   final VoidCallback onActionPressUp;
 
   // bar color
-  Color get _barColor => isDark ? const Color(0xffe9f2ff) : const Color(0xff050b14);
+  Color get _barColor =>
+      isDark ? const Color(0xffe9f2ff) : const Color(0xff050b14);
   // X button colors
   Color get _xBg => isDark ? const Color(0xffeef4ff) : const Color(0xff060606);
   Color get _xInk => isDark ? const Color(0xff07101f) : const Color(0xffffffff);
   // action button
-  Color get _actBg => isDark ? const Color(0x1fffffff) : const Color(0x4cffffff);
-  Color get _actInk => isDark ? const Color(0xffdce9ff) : const Color(0xff0b2440);
+  Color get _actBg =>
+      isDark ? const Color(0x1fffffff) : const Color(0x4cffffff);
+  Color get _actInk =>
+      isDark ? const Color(0xffdce9ff) : const Color(0xff0b2440);
 
-  static const _envelope = [
-    0.4762, 0.5991, 0.7059, 0.7936, 0.8594, 0.9009, 0.9239, 0.9271, 0.9100,
-    0.8741, 0.8213, 0.7539, 0.6744, 0.5854, 0.4894,
-  ];
+  static final _envelope = List.generate(
+    _LiquidVoiceWidgetState._bars,
+    (i) =>
+        0.45 +
+        0.55 * math.sin(math.pi * (i + 0.5) / _LiquidVoiceWidgetState._bars),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -802,18 +814,21 @@ class _PillContents extends StatelessWidget {
           child: Center(
             child: AnimatedBuilder(
               animation: micOpacity,
-              builder: (_, child) => Opacity(
-                opacity: micOpacity.value,
-                child: Transform.scale(
-                  scale: micScale,
-                  child: _XButton(
-                    size: 46,
-                    bg: _xBg,
-                    ink: _xInk,
-                    onTap: onMic,
-                    onPressDown: onMicPressDown,
-                    onPressUp: onMicPressUp,
-                    child: const _MicIcon(),
+              builder: (_, child) => IgnorePointer(
+                ignoring: state != _VoiceState.idle || micOpacity.value == 0,
+                child: Opacity(
+                  opacity: micOpacity.value,
+                  child: Transform.scale(
+                    scale: micScale * (0.6 + 0.4 * micOpacity.value),
+                    child: _XButton(
+                      size: 46,
+                      bg: _xBg,
+                      ink: _xInk,
+                      onTap: onMic,
+                      onPressDown: onMicPressDown,
+                      onPressUp: onMicPressUp,
+                      child: const _MicIcon(),
+                    ),
                   ),
                 ),
               ),
@@ -829,18 +844,32 @@ class _PillContents extends StatelessWidget {
           child: Center(
             child: AnimatedBuilder(
               animation: cancelOpacity,
-              builder: (_, child) => Opacity(
-                opacity: cancelOpacity.value,
-                child: Transform.scale(
-                  scale: cancelScale,
-                  child: _XButton(
-                    size: 46,
-                    bg: _xBg,
-                    ink: _xInk,
-                    onTap: onCancel,
-                    onPressDown: onCancelPressDown,
-                    onPressUp: onCancelPressUp,
-                    child: const _XIcon(),
+              builder: (_, child) => IgnorePointer(
+                ignoring: state == _VoiceState.idle || cancelOpacity.value == 0,
+                child: Opacity(
+                  opacity: cancelOpacity.value,
+                  child: Transform(
+                    alignment: Alignment.center,
+                    transform:
+                        Matrix4.translationValues(
+                          -12 * (1 - cancelOpacity.value),
+                          0,
+                          0,
+                        )..scaleByDouble(
+                          cancelScale * (0.6 + 0.4 * cancelOpacity.value),
+                          cancelScale * (0.6 + 0.4 * cancelOpacity.value),
+                          1,
+                          1,
+                        ),
+                    child: _XButton(
+                      size: 46,
+                      bg: _xBg,
+                      ink: _xInk,
+                      onTap: onCancel,
+                      onPressDown: onCancelPressDown,
+                      onPressUp: onCancelPressUp,
+                      child: const _XIcon(),
+                    ),
                   ),
                 ),
               ),
@@ -850,28 +879,32 @@ class _PillContents extends StatelessWidget {
 
         // ── waveform bars (center) ─────────────────────────────────────────
         Positioned.fill(
-          child: Center(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: SizedBox(
-                width: 140,
-                height: 28,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: List.generate(bars, (i) {
-                    final k = barIn[i];
-                    final envH = 3.5 + _envelope[i] * barLevels[i] * 24 * k;
-                    return Container(
-                      width: 2.2,
-                      height: envH.clamp(2.0, 28.0),
-                      margin: const EdgeInsets.symmetric(horizontal: 1.75),
-                      decoration: BoxDecoration(
-                        color: _barColor.withValues(alpha: math.min(1.0, k * 1.4)),
-                        borderRadius: BorderRadius.circular(99),
-                      ),
-                    );
-                  }),
+          child: IgnorePointer(
+            child: Center(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: SizedBox(
+                  width: 140,
+                  height: 28,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: List.generate(bars, (i) {
+                      final k = barIn[i];
+                      final envH = 3.5 + _envelope[i] * barLevels[i] * 24 * k;
+                      return Container(
+                        width: 2.2,
+                        height: envH.clamp(2.0, 28.0),
+                        margin: const EdgeInsets.symmetric(horizontal: 1.75),
+                        decoration: BoxDecoration(
+                          color: _barColor.withValues(
+                            alpha: math.min(1.0, k * 1.4),
+                          ),
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                      );
+                    }),
+                  ),
                 ),
               ),
             ),
@@ -880,18 +913,20 @@ class _PillContents extends StatelessWidget {
 
         // ── 3-dot spinner (center) ─────────────────────────────────────────
         Positioned.fill(
-          child: Center(
-            child: AnimatedBuilder(
-              animation: dotsOpacity,
-              builder: (_, child) => Opacity(
-                opacity: dotsOpacity.value,
-                child: Transform.rotate(
-                  angle: spinAngle,
-                  child: SizedBox(
-                    width: 24,
-                    height: 24,
-                    child: CustomPaint(
-                      painter: _DotsSpinnerPainter(color: _barColor),
+          child: IgnorePointer(
+            child: Center(
+              child: AnimatedBuilder(
+                animation: dotsOpacity,
+                builder: (_, child) => Opacity(
+                  opacity: dotsOpacity.value,
+                  child: Transform.rotate(
+                    angle: spinAngle,
+                    child: SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: CustomPaint(
+                        painter: _DotsSpinnerPainter(color: _barColor),
+                      ),
                     ),
                   ),
                 ),
@@ -902,18 +937,20 @@ class _PillContents extends StatelessWidget {
 
         // ── done / checkmark (center) ──────────────────────────────────────
         Positioned.fill(
-          child: Center(
-            child: AnimatedBuilder(
-              animation: doneOpacity,
-              builder: (_, child) => Opacity(
-                opacity: doneOpacity.value,
-                child: SizedBox(
-                  width: 21,
-                  height: 21,
-                  child: CustomPaint(
-                    painter: _CheckPainter(
-                      progress: checkProgress,
-                      color: _barColor,
+          child: IgnorePointer(
+            child: Center(
+              child: AnimatedBuilder(
+                animation: doneOpacity,
+                builder: (_, child) => Opacity(
+                  opacity: doneOpacity.value,
+                  child: SizedBox(
+                    width: 21,
+                    height: 21,
+                    child: CustomPaint(
+                      painter: _CheckPainter(
+                        progress: checkProgress,
+                        color: _barColor,
+                      ),
                     ),
                   ),
                 ),
@@ -930,30 +967,68 @@ class _PillContents extends StatelessWidget {
           child: Center(
             child: AnimatedBuilder(
               animation: actionOpacity,
-              builder: (_, child) => Opacity(
-                opacity: actionOpacity.value,
-                child: Transform.scale(
-                  scale: actionScale,
-                  child: GestureDetector(
-                    onTap: onAction,
-                    onTapDown: (_) => onActionPressDown(),
-                    onTapUp: (_) => onActionPressUp(),
-                    onTapCancel: onActionPressUp,
-                    child: Container(
-                      width: 38,
-                      height: 38,
-                      decoration: BoxDecoration(
-                        color: _actBg,
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: isDark ? const Color(0x47ffffff) : const Color(0x8cffffff),
-                          width: 1,
+              builder: (_, child) => IgnorePointer(
+                ignoring:
+                    state == _VoiceState.idle ||
+                    state == _VoiceState.done ||
+                    actionOpacity.value == 0,
+                child: Opacity(
+                  opacity: actionOpacity.value,
+                  child: Transform(
+                    alignment: Alignment.center,
+                    transform:
+                        Matrix4.translationValues(
+                          12 * (1 - actionOpacity.value),
+                          0,
+                          0,
+                        )..scaleByDouble(
+                          actionScale * (0.6 + 0.4 * actionOpacity.value),
+                          actionScale * (0.6 + 0.4 * actionOpacity.value),
+                          1,
+                          1,
                         ),
-                      ),
-                      child: Center(
-                        child: showStop
-                            ? _StopIcon(color: _actInk)
-                            : _SendIcon(color: _actInk),
+                    child: GestureDetector(
+                      onTap: onAction,
+                      onTapDown: (_) => onActionPressDown(),
+                      onTapUp: (_) => onActionPressUp(),
+                      onTapCancel: onActionPressUp,
+                      child: Container(
+                        width: 38,
+                        height: 38,
+                        decoration: BoxDecoration(
+                          color: _actBg,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: isDark
+                                ? const Color(0x47ffffff)
+                                : const Color(0x8cffffff),
+                            width: 1,
+                          ),
+                        ),
+                        child: Center(
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Opacity(
+                                opacity: 1 - stopProgress,
+                                child: Transform.rotate(
+                                  angle: math.pi * stopProgress / 2,
+                                  child: Transform.scale(
+                                    scale: 1 - 0.5 * stopProgress,
+                                    child: _SendIcon(color: _actInk),
+                                  ),
+                                ),
+                              ),
+                              Opacity(
+                                opacity: stopProgress,
+                                child: Transform.scale(
+                                  scale: 0.5 + 0.5 * stopProgress,
+                                  child: _StopIcon(color: _actInk),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -1000,7 +1075,12 @@ class _XButton extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
-        child: Center(child: IconTheme(data: IconThemeData(color: ink), child: child)),
+        child: Center(
+          child: IconTheme(
+            data: IconThemeData(color: ink),
+            child: child,
+          ),
+        ),
       ),
     );
   }
@@ -1043,8 +1123,11 @@ class _MicPainter extends CustomPainter {
     // arc path: M5 11a7 7 0 0 0 14 0
     final arcPath = Path();
     arcPath.moveTo(5 * sx, 11 * sy);
-    arcPath.arcToPoint(Offset(19 * sx, 11 * sy),
-        radius: Radius.circular(7 * math.min(sx, sy)), clockwise: false);
+    arcPath.arcToPoint(
+      Offset(19 * sx, 11 * sy),
+      radius: Radius.circular(7 * math.min(sx, sy)),
+      clockwise: false,
+    );
     // M12 18v3.5
     arcPath.moveTo(12 * sx, 18 * sy);
     arcPath.lineTo(12 * sx, 21.5 * sy);
@@ -1093,9 +1176,9 @@ class _SendIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => CustomPaint(
-        size: const Size(18, 18),
-        painter: _SendPainter(color: color),
-      );
+    size: const Size(18, 18),
+    painter: _SendPainter(color: color),
+  );
 }
 
 class _SendPainter extends CustomPainter {
@@ -1133,9 +1216,9 @@ class _StopIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => CustomPaint(
-        size: const Size(18, 18),
-        painter: _StopPainter(color: color),
-      );
+    size: const Size(18, 18),
+    painter: _StopPainter(color: color),
+  );
 }
 
 class _StopPainter extends CustomPainter {
@@ -1184,11 +1267,7 @@ class _DotsSpinnerPainter extends CustomPainter {
       final rad = d.angle * math.pi / 180;
       final x = cx + math.cos(rad) * r;
       final y = cy + math.sin(rad) * r;
-      canvas.drawCircle(
-        Offset(x, y),
-        d.size / 2,
-        Paint()..color = color,
-      );
+      canvas.drawCircle(Offset(x, y), d.size / 2, Paint()..color = color);
     }
   }
 
@@ -1288,7 +1367,13 @@ class _SpringValue {
   set target(double t) {
     if (t == _target) return;
     _target = t;
-    _drive = _SpringDrive(from: value, to: t, velocity: _drive?.velocity ?? 0, stiffness: 500, damping: 28);
+    _drive = _SpringDrive(
+      from: value,
+      to: t,
+      velocity: _drive?.velocity ?? 0,
+      stiffness: 500,
+      damping: 28,
+    );
   }
 
   void tick(double dt) {

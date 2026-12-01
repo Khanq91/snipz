@@ -1,8 +1,8 @@
 {
   "_generated": true,
-  "_generated_at": "2026-11-17T06:54:28.370001Z",
-  "_generated_flutter": "3.38.9",
-  "_generated_dart": "3.10.8",
+  "_generated_at": "2026-12-01T07:01:30.852434Z",
+  "_generated_flutter": "3.44.5",
+  "_generated_dart": "3.12.2",
   "_generated_remote": "https://github.com/Khanq91/snipz",
   "session": {
     "id": "2026-11-17-pin-ui-port",
@@ -2703,18 +2703,20 @@
         "animation",
         "pill"
       ],
-      "paint_source": "none",
+      "paint_source": "shader",
       "carriers_verified": [],
       "carriers_failed": {},
       "scale_aware": false,
-      "portability": "single_file",
+      "portability": "folder_with_assets",
       "entry": "liquid_voice.dart",
       "files": {
         "liquid_voice.dart": "entry, public API"
       },
       "vendored_from": null,
       "assets_required": [],
-      "shaders_required": [],
+      "shaders_required": [
+        "lib/components/liquid_voice/liquid_voice.frag"
+      ],
       "deps": {},
       "origin": "reimplemented",
       "source": "https://github.com/shadcn-labs/Pin-UI",
