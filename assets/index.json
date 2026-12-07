@@ -1,16 +1,15 @@
 {
   "_generated": true,
-  "_generated_at": "2026-12-07T06:47:01.017694Z",
+  "_generated_at": "2026-12-07T07:27:13.265809Z",
   "_generated_flutter": "3.44.5",
   "_generated_dart": "3.12.2",
   "_generated_remote": "https://github.com/Khanq91/snipz",
   "session": {
-    "id": "2026-11-17-pin-ui-port",
-    "title": "Port Pin-UI LiquidVoice + ThemeSwitch to Flutter",
-    "date": "2026-11-17",
+    "id": "2026-12-07-wallpaper-studio",
+    "title": "Add Wallpaper Studio to the Gallery",
+    "date": "2026-12-07",
     "added": [
-      "liquid_voice",
-      "theme_switch"
+      "wallpaper_studio"
     ],
     "fixed": []
   },
@@ -4885,6 +4884,50 @@
       "author": "Khang",
       "license": "MIT",
       "created": "2026-08-24",
+      "created_flutter": "3.44.5",
+      "created_dart": "3.12.2",
+      "created_deps": {},
+      "platforms_initial": [
+        "android"
+      ],
+      "version": "1.0.0",
+      "latest_known_good": null,
+      "last_verified": null,
+      "status": null,
+      "preview": null,
+      "file_count": 1,
+      "test_history": []
+    },
+    {
+      "id": "wallpaper_studio",
+      "title": "Wallpaper Studio",
+      "kind": "composite",
+      "tags": [
+        "wallpaper",
+        "gradient",
+        "patterns",
+        "theme",
+        "chat",
+        "preview"
+      ],
+      "paint_source": "none",
+      "carriers_verified": [],
+      "carriers_failed": {},
+      "scale_aware": false,
+      "portability": "single_file",
+      "entry": "wallpaper_studio.dart",
+      "files": {
+        "wallpaper_studio.dart": "entry, public API"
+      },
+      "vendored_from": null,
+      "assets_required": [],
+      "shaders_required": [],
+      "deps": {},
+      "origin": "reimplemented",
+      "source": "https://telegram.org/blog/chat-themes-interactive-emoji-read-receipts#chat-themes",
+      "author": "Khang",
+      "license": "MIT",
+      "created": "2026-12-07",
       "created_flutter": "3.44.5",
       "created_dart": "3.12.2",
       "created_deps": {},
