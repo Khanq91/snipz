@@ -19,6 +19,7 @@ dependencies:
   flutter_markdown_plus: ^1.0.5
   hive: ^2.2.3
   hive_flutter: ^1.1.0
+  liquid_glass_widgets: 0.22.1
   share_plus: ^13.3.0
 
 dev_dependencies:

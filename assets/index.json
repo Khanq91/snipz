@@ -1,6 +1,6 @@
 {
   "_generated": true,
-  "_generated_at": "2026-12-01T07:01:30.852434Z",
+  "_generated_at": "2026-12-07T06:47:01.017694Z",
   "_generated_flutter": "3.44.5",
   "_generated_dart": "3.12.2",
   "_generated_remote": "https://github.com/Khanq91/snipz",
@@ -2870,6 +2870,61 @@
       "status": null,
       "preview": null,
       "file_count": 1,
+      "test_history": []
+    },
+    {
+      "id": "muzicz_bottom_dock",
+      "title": "Muzicz Bottom Dock",
+      "kind": "composite",
+      "tags": [
+        "navigation",
+        "dock",
+        "tabs",
+        "music",
+        "mini-player",
+        "swipe",
+        "glass"
+      ],
+      "paint_source": "none",
+      "carriers_verified": [],
+      "carriers_failed": {},
+      "scale_aware": false,
+      "portability": "folder",
+      "entry": "muzicz_bottom_dock.dart",
+      "files": {
+        "muzicz_bottom_dock.dart": "entry, both surfaces",
+        "_dock.dart": "Flutter-only entry, navigation and expanding dock",
+        "_liquid_glass.dart": "premium Liquid Glass surface",
+        "_dock_motion.dart": "press, release, and swipe response",
+        "_player_launcher.dart": "tap and interactive player expansion",
+        "_tab_view.dart": "state-preserving instant and directional tab views",
+        "_track_swipe.dart": "mini-player track gesture"
+      },
+      "vendored_from": null,
+      "assets_required": [],
+      "shaders_required": [],
+      "deps": {
+        "liquid_glass_widgets": "0.22.1"
+      },
+      "origin": "adapted",
+      "source": "Muzicz main (e405bf7) and commit 2137976",
+      "author": "Khang",
+      "license": "Muzicz source, used with permission for the Snipz port",
+      "created": "2026-12-07",
+      "created_flutter": "3.44.5",
+      "created_dart": "3.12.2",
+      "created_deps": {
+        "liquid_glass_widgets": "0.22.1"
+      },
+      "platforms_initial": [
+        "android"
+      ],
+      "version": "1.0.0",
+      "latest_known_good": null,
+      "last_verified": null,
+      "status": null,
+      "preview": null,
+      "file_count": 7,
       "test_history": []
     },
     {
