@@ -1,6 +1,6 @@
 {
   "_generated": true,
-  "_generated_at": "2026-12-10T08:53:01.381414Z",
+  "_generated_at": "2026-12-10T09:04:37.468238Z",
   "_generated_flutter": "3.44.5",
   "_generated_dart": "3.12.2",
   "_generated_remote": "https://github.com/Khanq91/snipz",
@@ -11,7 +11,8 @@
     "added": [
       "detail_side_panel_from_a_list_row",
       "count_up_site_preloader",
-      "liquid_wave_onboarding"
+      "liquid_wave_onboarding",
+      "vinyl_record_player_card"
     ],
     "fixed": []
   },
@@ -5615,6 +5616,48 @@
       "latest_known_good": null,
       "last_verified": null,
       "status": null,
+      "preview": null,
+      "file_count": 1,
+      "test_history": []
+    },
+    {
+      "id": "vinyl_record_player_card",
+      "title": "Vinyl record player card",
+      "kind": "composite",
+      "tags": [
+        "vinyl",
+        "playback",
+        "music",
+        "animated"
+      ],
+      "paint_source": "none",
+      "carriers_verified": [],
+      "carriers_failed": {},
+      "scale_aware": false,
+      "portability": "single_file",
+      "entry": "vinyl_record_player_card.dart",
+      "files": {
+        "vinyl_record_player_card.dart": "entry, public API"
+      },
+      "vendored_from": null,
+      "assets_required": [],
+      "shaders_required": [],
+      "deps": {},
+      "origin": "adapted",
+      "source": "https://lucianlabs.dev/uxui-prompt/#055",
+      "author": "Seokwoooo",
+      "license": "MIT",
+      "created": "2026-12-10",
+      "created_flutter": "3.44.5",
+      "created_dart": "3.12.2",
+      "created_deps": {},
+      "platforms_initial": [
+        "android"
+      ],
+      "version": "1.0.0",
+      "latest_known_good": null,
+      "last_verified": null,
+      "status": "verified",
       "preview": null,
       "file_count": 1,
       "test_history": []

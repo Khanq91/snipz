@@ -126,6 +126,7 @@ import 'package:snipz/components/typing_indicator/typing_indicator_demo.dart';
 import 'package:snipz/components/undo_snackbar/undo_snackbar_demo.dart';
 import 'package:snipz/components/variable_weight/variable_weight_demo.dart';
 import 'package:snipz/components/vector_recall/vector_recall_demo.dart';
+import 'package:snipz/components/vinyl_record_player_card/vinyl_record_player_card_demo.dart';
 import 'package:snipz/components/wallpaper_studio/wallpaper_studio_demo.dart';
 import 'package:snipz/components/wave_loader/wave_loader_demo.dart';
 import 'package:snipz/core/component_demo.dart';
@@ -255,6 +256,7 @@ final Map<String, ComponentDemo> componentRegistry = <String, ComponentDemo>{
   'undo_snackbar': undoSnackbarDemo,
   'variable_weight': variableWeightDemo,
   'vector_recall': vectorRecallDemo,
+  'vinyl_record_player_card': vinylRecordPlayerCardDemo,
   'wallpaper_studio': wallpaperStudioDemo,
   'wave_loader': waveLoaderDemo,
 };
