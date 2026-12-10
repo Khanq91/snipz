@@ -1,6 +1,6 @@
 {
   "_generated": true,
-  "_generated_at": "2026-12-10T07:12:20.667012Z",
+  "_generated_at": "2026-12-10T07:15:25.939540Z",
   "_generated_flutter": "3.44.5",
   "_generated_dart": "3.12.2",
   "_generated_remote": "https://github.com/Khanq91/snipz",
@@ -11,7 +11,8 @@
     "added": [
       "gooey_menu",
       "two_column_testimonial_wall",
-      "full_screen_menu_from_the_button"
+      "full_screen_menu_from_the_button",
+      "stacking_toasts"
     ],
     "fixed": []
   },
@@ -4363,6 +4364,48 @@
       "latest_known_good": null,
       "last_verified": null,
       "status": null,
+      "preview": null,
+      "file_count": 1,
+      "test_history": []
+    },
+    {
+      "id": "stacking_toasts",
+      "title": "Stacking toasts",
+      "kind": "composite",
+      "tags": [
+        "toast",
+        "alerts",
+        "stack",
+        "animated"
+      ],
+      "paint_source": "none",
+      "carriers_verified": [],
+      "carriers_failed": {},
+      "scale_aware": false,
+      "portability": "single_file",
+      "entry": "stacking_toasts.dart",
+      "files": {
+        "stacking_toasts.dart": "entry, public API"
+      },
+      "vendored_from": null,
+      "assets_required": [],
+      "shaders_required": [],
+      "deps": {},
+      "origin": "adapted",
+      "source": "https://lucianlabs.dev/uxui-prompt/#070",
+      "author": "Seokwoooo",
+      "license": "MIT",
+      "created": "2026-12-10",
+      "created_flutter": "3.44.5",
+      "created_dart": "3.12.2",
+      "created_deps": {},
+      "platforms_initial": [
+        "android"
+      ],
+      "version": "1.0.0",
+      "latest_known_good": null,
+      "last_verified": null,
+      "status": "verified",
       "preview": null,
       "file_count": 1,
       "test_history": []

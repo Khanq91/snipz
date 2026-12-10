@@ -97,6 +97,7 @@ import 'package:snipz/components/snap_rail/snap_rail_demo.dart';
 import 'package:snipz/components/spectrum_sweep/spectrum_sweep_demo.dart';
 import 'package:snipz/components/speed_dial_fab/speed_dial_fab_demo.dart';
 import 'package:snipz/components/split_flap_text/split_flap_text_demo.dart';
+import 'package:snipz/components/stacking_toasts/stacking_toasts_demo.dart';
 import 'package:snipz/components/star_border/star_border_demo.dart';
 import 'package:snipz/components/starling_flock/starling_flock_demo.dart';
 import 'package:snipz/components/step_progress/step_progress_demo.dart';
@@ -214,6 +215,7 @@ final Map<String, ComponentDemo> componentRegistry = <String, ComponentDemo>{
   'spectrum_sweep': spectrumSweepDemo,
   'speed_dial_fab': speedDialFabDemo,
   'split_flap_text': splitFlapTextDemo,
+  'stacking_toasts': stackingToastsDemo,
   'star_border': starBorderDemo,
   'starling_flock': starlingFlockDemo,
   'step_progress': stepProgressDemo,
