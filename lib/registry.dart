@@ -108,6 +108,7 @@ import 'package:snipz/components/theme_switch/theme_switch_demo.dart';
 import 'package:snipz/components/toast_overshoot/toast_overshoot_demo.dart';
 import 'package:snipz/components/toast_stack/toast_stack_demo.dart';
 import 'package:snipz/components/true_focus/true_focus_demo.dart';
+import 'package:snipz/components/two_column_testimonial_wall/two_column_testimonial_wall_demo.dart';
 import 'package:snipz/components/typing_indicator/typing_indicator_demo.dart';
 import 'package:snipz/components/undo_snackbar/undo_snackbar_demo.dart';
 import 'package:snipz/components/variable_weight/variable_weight_demo.dart';
@@ -223,6 +224,7 @@ final Map<String, ComponentDemo> componentRegistry = <String, ComponentDemo>{
   'toast_overshoot': toastOvershootDemo,
   'toast_stack': toastStackDemo,
   'true_focus': trueFocusDemo,
+  'two_column_testimonial_wall': twoColumnTestimonialWallDemo,
   'typing_indicator': typingIndicatorDemo,
   'undo_snackbar': undoSnackbarDemo,
   'variable_weight': variableWeightDemo,
