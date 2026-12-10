@@ -1,6 +1,6 @@
 {
   "_generated": true,
-  "_generated_at": "2026-12-10T08:05:24.332325Z",
+  "_generated_at": "2026-12-10T08:15:29.669424Z",
   "_generated_flutter": "3.44.5",
   "_generated_dart": "3.12.2",
   "_generated_remote": "https://github.com/Khanq91/snipz",
@@ -13,7 +13,8 @@
       "rocket_back_to_top_button",
       "blur_up_photo_loading",
       "cart_drawer_with_free_shipping_bar",
-      "airport_autocomplete"
+      "airport_autocomplete",
+      "thumbnail_to_lightbox_zoom"
     ],
     "fixed": []
   },
@@ -5061,6 +5062,48 @@
       "status": null,
       "preview": null,
       "file_count": 2,
+      "test_history": []
+    },
+    {
+      "id": "thumbnail_to_lightbox_zoom",
+      "title": "Thumbnail-to-lightbox zoom",
+      "kind": "composite",
+      "tags": [
+        "photos",
+        "gallery",
+        "gesture",
+        "animated"
+      ],
+      "paint_source": "none",
+      "carriers_verified": [],
+      "carriers_failed": {},
+      "scale_aware": false,
+      "portability": "single_file",
+      "entry": "thumbnail_to_lightbox_zoom.dart",
+      "files": {
+        "thumbnail_to_lightbox_zoom.dart": "entry, public API"
+      },
+      "vendored_from": null,
+      "assets_required": [],
+      "shaders_required": [],
+      "deps": {},
+      "origin": "adapted",
+      "source": "https://lucianlabs.dev/uxui-prompt/#061",
+      "author": "Seokwoooo",
+      "license": "MIT",
+      "created": "2026-12-10",
+      "created_flutter": "3.44.5",
+      "created_dart": "3.12.2",
+      "created_deps": {},
+      "platforms_initial": [
+        "android"
+      ],
+      "version": "1.0.0",
+      "latest_known_good": null,
+      "last_verified": null,
+      "status": "verified",
+      "preview": null,
+      "file_count": 1,
       "test_history": []
     },
     {

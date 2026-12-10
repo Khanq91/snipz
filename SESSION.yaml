@@ -7,4 +7,5 @@ added:
   - blur_up_photo_loading
   - cart_drawer_with_free_shipping_bar
   - airport_autocomplete
+  - thumbnail_to_lightbox_zoom
 fixed: []

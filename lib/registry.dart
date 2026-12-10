@@ -113,6 +113,7 @@ import 'package:snipz/components/tab_pill_glide/tab_pill_glide_demo.dart';
 import 'package:snipz/components/tag_input/tag_input_demo.dart';
 import 'package:snipz/components/text_type/text_type_demo.dart';
 import 'package:snipz/components/theme_switch/theme_switch_demo.dart';
+import 'package:snipz/components/thumbnail_to_lightbox_zoom/thumbnail_to_lightbox_zoom_demo.dart';
 import 'package:snipz/components/toast_overshoot/toast_overshoot_demo.dart';
 import 'package:snipz/components/toast_stack/toast_stack_demo.dart';
 import 'package:snipz/components/true_focus/true_focus_demo.dart';
@@ -237,6 +238,7 @@ final Map<String, ComponentDemo> componentRegistry = <String, ComponentDemo>{
   'tag_input': tagInputDemo,
   'text_type': textTypeDemo,
   'theme_switch': themeSwitchDemo,
+  'thumbnail_to_lightbox_zoom': thumbnailToLightboxZoomDemo,
   'toast_overshoot': toastOvershootDemo,
   'toast_stack': toastStackDemo,
   'true_focus': trueFocusDemo,
