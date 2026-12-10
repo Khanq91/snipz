@@ -28,6 +28,7 @@ import 'package:snipz/components/card_resize/card_resize_demo.dart';
 import 'package:snipz/components/cart_drawer_with_free_shipping_bar/cart_drawer_with_free_shipping_bar_demo.dart';
 import 'package:snipz/components/choice_chips/choice_chips_demo.dart';
 import 'package:snipz/components/claude_thinking/claude_thinking_demo.dart';
+import 'package:snipz/components/collapsing_large_title/collapsing_large_title_demo.dart';
 import 'package:snipz/components/confetti_burst/confetti_burst_demo.dart';
 import 'package:snipz/components/contextual_dock/contextual_dock_demo.dart';
 import 'package:snipz/components/copy_button/copy_button_demo.dart';
@@ -162,6 +163,7 @@ final Map<String, ComponentDemo> componentRegistry = <String, ComponentDemo>{
   'cart_drawer_with_free_shipping_bar': cartDrawerWithFreeShippingBarDemo,
   'choice_chips': choiceChipsDemo,
   'claude_thinking': claudeThinkingDemo,
+  'collapsing_large_title': collapsingLargeTitleDemo,
   'confetti_burst': confettiBurstDemo,
   'contextual_dock': contextualDockDemo,
   'copy_button': copyButtonDemo,
