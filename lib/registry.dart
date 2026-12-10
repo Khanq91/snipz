@@ -46,6 +46,7 @@ import 'package:snipz/components/flick_feed/flick_feed_demo.dart';
 import 'package:snipz/components/flip_grid/flip_grid_demo.dart';
 import 'package:snipz/components/float_bob/float_bob_demo.dart';
 import 'package:snipz/components/fluid_glass/fluid_glass_demo.dart';
+import 'package:snipz/components/full_screen_menu_from_the_button/full_screen_menu_from_the_button_demo.dart';
 import 'package:snipz/components/glass_card/glass_card_demo.dart';
 import 'package:snipz/components/gooey_menu/gooey_menu_demo.dart';
 import 'package:snipz/components/gradient_shimmer_text/gradient_shimmer_text_demo.dart';
@@ -162,6 +163,7 @@ final Map<String, ComponentDemo> componentRegistry = <String, ComponentDemo>{
   'flip_grid': flipGridDemo,
   'float_bob': floatBobDemo,
   'fluid_glass': fluidGlassDemo,
+  'full_screen_menu_from_the_button': fullScreenMenuFromTheButtonDemo,
   'glass_card': glassCardDemo,
   'gooey_menu': gooeyMenuDemo,
   'gradient_shimmer_text': gradientShimmerTextDemo,
