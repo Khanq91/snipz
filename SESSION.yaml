@@ -1,6 +1,6 @@
-id: 2026-12-10-day-night-toggle
-title: "Add Day–Night Toggle to the Gallery"
+id: 2026-12-10-morphing-popover
+title: "Add Morphing popover to the Gallery"
 date: 2026-12-10
 added:
-  - day_night_toggle
+  - morphing_popover
 fixed: []

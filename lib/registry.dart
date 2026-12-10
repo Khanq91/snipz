@@ -65,6 +65,7 @@ import 'package:snipz/components/liquid_voice/liquid_voice_demo.dart';
 import 'package:snipz/components/marquee_reveal/marquee_reveal_demo.dart';
 import 'package:snipz/components/momentum_picker/momentum_picker_demo.dart';
 import 'package:snipz/components/morph_slider/morph_slider_demo.dart';
+import 'package:snipz/components/morphing_popover/morphing_popover_demo.dart';
 import 'package:snipz/components/muzicz_bottom_dock/muzicz_bottom_dock_demo.dart';
 import 'package:snipz/components/neon_glow_pulse/neon_glow_pulse_demo.dart';
 import 'package:snipz/components/notification_slide_in/notification_slide_in_demo.dart';
@@ -178,6 +179,7 @@ final Map<String, ComponentDemo> componentRegistry = <String, ComponentDemo>{
   'marquee_reveal': marqueeRevealDemo,
   'momentum_picker': momentumPickerDemo,
   'morph_slider': morphSliderDemo,
+  'morphing_popover': morphingPopoverDemo,
   'muzicz_bottom_dock': muziczBottomDockDemo,
   'neon_glow_pulse': neonGlowPulseDemo,
   'notification_slide_in': notificationSlideInDemo,

@@ -1,15 +1,15 @@
 {
   "_generated": true,
-  "_generated_at": "2026-12-10T06:13:47.495823Z",
+  "_generated_at": "2026-12-10T06:51:29.877697Z",
   "_generated_flutter": "3.44.5",
   "_generated_dart": "3.12.2",
   "_generated_remote": "https://github.com/Khanq91/snipz",
   "session": {
-    "id": "2026-12-10-day-night-toggle",
-    "title": "Add Day–Night Toggle to the Gallery",
+    "id": "2026-12-10-morphing-popover",
+    "title": "Add Morphing popover to the Gallery",
     "date": "2026-12-10",
     "added": [
-      "day_night_toggle"
+      "morphing_popover"
     ],
     "fixed": []
   },
@@ -2912,6 +2912,48 @@
       "latest_known_good": null,
       "last_verified": null,
       "status": null,
+      "preview": null,
+      "file_count": 1,
+      "test_history": []
+    },
+    {
+      "id": "morphing_popover",
+      "title": "Morphing popover",
+      "kind": "composite",
+      "tags": [
+        "popover",
+        "menu",
+        "morph",
+        "animated"
+      ],
+      "paint_source": "none",
+      "carriers_verified": [],
+      "carriers_failed": {},
+      "scale_aware": false,
+      "portability": "single_file",
+      "entry": "morphing_popover.dart",
+      "files": {
+        "morphing_popover.dart": "entry, menu actions and motion"
+      },
+      "vendored_from": null,
+      "assets_required": [],
+      "shaders_required": [],
+      "deps": {},
+      "origin": "adapted",
+      "source": "https://lucianlabs.dev/uxui-prompt/#475",
+      "author": "Seokwoooo",
+      "license": "MIT",
+      "created": "2026-12-10",
+      "created_flutter": "3.44.5",
+      "created_dart": "3.12.2",
+      "created_deps": {},
+      "platforms_initial": [
+        "android"
+      ],
+      "version": "1.0.0",
+      "latest_known_good": null,
+      "last_verified": null,
+      "status": "verified",
       "preview": null,
       "file_count": 1,
       "test_history": []
