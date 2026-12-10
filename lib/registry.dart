@@ -97,6 +97,7 @@ import 'package:snipz/components/reveal_list/reveal_list_demo.dart';
 import 'package:snipz/components/rocket_back_to_top_button/rocket_back_to_top_button_demo.dart';
 import 'package:snipz/components/scramble_text/scramble_text_demo.dart';
 import 'package:snipz/components/scroll_expand/scroll_expand_demo.dart';
+import 'package:snipz/components/scrubbable_contact_index/scrubbable_contact_index_demo.dart';
 import 'package:snipz/components/shape_morph/shape_morph_demo.dart';
 import 'package:snipz/components/shimmer_skeleton/shimmer_skeleton_demo.dart';
 import 'package:snipz/components/sign_in_card_feedback/sign_in_card_feedback_demo.dart';
@@ -230,6 +231,7 @@ final Map<String, ComponentDemo> componentRegistry = <String, ComponentDemo>{
   'rocket_back_to_top_button': rocketBackToTopButtonDemo,
   'scramble_text': scrambleTextDemo,
   'scroll_expand': scrollExpandDemo,
+  'scrubbable_contact_index': scrubbableContactIndexDemo,
   'shape_morph': shapeMorphDemo,
   'shimmer_skeleton': shimmerSkeletonDemo,
   'sign_in_card_feedback': signInCardFeedbackDemo,

@@ -4,4 +4,5 @@ date: 2026-12-10
 added:
   - offline_message_queue
   - type_the_name_delete_confirmation
+  - scrubbable_contact_index
 fixed: []

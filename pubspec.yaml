@@ -1,7 +1,7 @@
 name: snipz
 description: "Personal Flutter component vault — the app is just a visual index."
 publish_to: 'none'
-version: 1.6.21+71
+version: 1.6.22+72
 
 environment:
   sdk: ^3.10.8

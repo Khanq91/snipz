@@ -1,6 +1,6 @@
 {
   "_generated": true,
-  "_generated_at": "2026-12-10T09:39:25.159674Z",
+  "_generated_at": "2026-12-10T09:45:59.343037Z",
   "_generated_flutter": "3.44.5",
   "_generated_dart": "3.12.2",
   "_generated_remote": "https://github.com/Khanq91/snipz",
@@ -10,7 +10,8 @@
     "date": "2026-12-10",
     "added": [
       "offline_message_queue",
-      "type_the_name_delete_confirmation"
+      "type_the_name_delete_confirmation",
+      "scrubbable_contact_index"
     ],
     "fixed": []
   },
@@ -4328,6 +4329,48 @@
       "latest_known_good": null,
       "last_verified": null,
       "status": null,
+      "preview": null,
+      "file_count": 1,
+      "test_history": []
+    },
+    {
+      "id": "scrubbable_contact_index",
+      "title": "Scrubbable contact index",
+      "kind": "composite",
+      "tags": [
+        "contacts",
+        "index",
+        "scrubbing",
+        "navigation"
+      ],
+      "paint_source": "none",
+      "carriers_verified": [],
+      "carriers_failed": {},
+      "scale_aware": false,
+      "portability": "single_file",
+      "entry": "scrubbable_contact_index.dart",
+      "files": {
+        "scrubbable_contact_index.dart": "entry, public API"
+      },
+      "vendored_from": null,
+      "assets_required": [],
+      "shaders_required": [],
+      "deps": {},
+      "origin": "adapted",
+      "source": "https://lucianlabs.dev/uxui-prompt/#296",
+      "author": "Seokwoooo",
+      "license": "MIT",
+      "created": "2026-12-10",
+      "created_flutter": "3.44.5",
+      "created_dart": "3.12.2",
+      "created_deps": {},
+      "platforms_initial": [
+        "android"
+      ],
+      "version": "1.0.0",
+      "latest_known_good": null,
+      "last_verified": null,
+      "status": "verified",
       "preview": null,
       "file_count": 1,
       "test_history": []
