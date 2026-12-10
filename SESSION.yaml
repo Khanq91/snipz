@@ -4,4 +4,5 @@ date: 2026-12-10
 added:
   - detail_side_panel_from_a_list_row
   - count_up_site_preloader
+  - liquid_wave_onboarding
 fixed: []

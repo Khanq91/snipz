@@ -70,6 +70,7 @@ import 'package:snipz/components/lattice_snap/lattice_snap_demo.dart';
 import 'package:snipz/components/like_burst/like_burst_demo.dart';
 import 'package:snipz/components/line_drawing/line_drawing_demo.dart';
 import 'package:snipz/components/liquid_voice/liquid_voice_demo.dart';
+import 'package:snipz/components/liquid_wave_onboarding/liquid_wave_onboarding_demo.dart';
 import 'package:snipz/components/marquee_reveal/marquee_reveal_demo.dart';
 import 'package:snipz/components/momentum_picker/momentum_picker_demo.dart';
 import 'package:snipz/components/morph_slider/morph_slider_demo.dart';
@@ -198,6 +199,7 @@ final Map<String, ComponentDemo> componentRegistry = <String, ComponentDemo>{
   'like_burst': likeBurstDemo,
   'line_drawing': lineDrawingDemo,
   'liquid_voice': liquidVoiceDemo,
+  'liquid_wave_onboarding': liquidWaveOnboardingDemo,
   'marquee_reveal': marqueeRevealDemo,
   'momentum_picker': momentumPickerDemo,
   'morph_slider': morphSliderDemo,
