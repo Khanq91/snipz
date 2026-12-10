@@ -89,6 +89,7 @@ import 'package:snipz/components/scramble_text/scramble_text_demo.dart';
 import 'package:snipz/components/scroll_expand/scroll_expand_demo.dart';
 import 'package:snipz/components/shape_morph/shape_morph_demo.dart';
 import 'package:snipz/components/shimmer_skeleton/shimmer_skeleton_demo.dart';
+import 'package:snipz/components/sign_in_card_feedback/sign_in_card_feedback_demo.dart';
 import 'package:snipz/components/signal_bars/signal_bars_demo.dart';
 import 'package:snipz/components/signal_braille/signal_braille_demo.dart';
 import 'package:snipz/components/skeleton_content/skeleton_content_demo.dart';
@@ -207,6 +208,7 @@ final Map<String, ComponentDemo> componentRegistry = <String, ComponentDemo>{
   'scroll_expand': scrollExpandDemo,
   'shape_morph': shapeMorphDemo,
   'shimmer_skeleton': shimmerSkeletonDemo,
+  'sign_in_card_feedback': signInCardFeedbackDemo,
   'signal_bars': signalBarsDemo,
   'signal_braille': signalBrailleDemo,
   'skeleton_content': skeletonContentDemo,

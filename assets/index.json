@@ -1,6 +1,6 @@
 {
   "_generated": true,
-  "_generated_at": "2026-12-10T07:15:25.939540Z",
+  "_generated_at": "2026-12-10T07:19:11.130984Z",
   "_generated_flutter": "3.44.5",
   "_generated_dart": "3.12.2",
   "_generated_remote": "https://github.com/Khanq91/snipz",
@@ -12,7 +12,8 @@
       "gooey_menu",
       "two_column_testimonial_wall",
       "full_screen_menu_from_the_button",
-      "stacking_toasts"
+      "stacking_toasts",
+      "sign_in_card_feedback"
     ],
     "fixed": []
   },
@@ -3998,6 +3999,49 @@
       "latest_known_good": null,
       "last_verified": null,
       "status": null,
+      "preview": null,
+      "file_count": 1,
+      "test_history": []
+    },
+    {
+      "id": "sign_in_card_feedback",
+      "title": "Sign-in card feedback",
+      "kind": "composite",
+      "tags": [
+        "sign-in",
+        "form",
+        "password",
+        "feedback",
+        "animated"
+      ],
+      "paint_source": "none",
+      "carriers_verified": [],
+      "carriers_failed": {},
+      "scale_aware": false,
+      "portability": "single_file",
+      "entry": "sign_in_card_feedback.dart",
+      "files": {
+        "sign_in_card_feedback.dart": "entry, public API"
+      },
+      "vendored_from": null,
+      "assets_required": [],
+      "shaders_required": [],
+      "deps": {},
+      "origin": "adapted",
+      "source": "https://lucianlabs.dev/uxui-prompt/#062",
+      "author": "Seokwoooo",
+      "license": "MIT",
+      "created": "2026-12-10",
+      "created_flutter": "3.44.5",
+      "created_dart": "3.12.2",
+      "created_deps": {},
+      "platforms_initial": [
+        "android"
+      ],
+      "version": "1.0.0",
+      "latest_known_good": null,
+      "last_verified": null,
+      "status": "verified",
       "preview": null,
       "file_count": 1,
       "test_history": []
