@@ -3,4 +3,5 @@ title: "Port Lucian Labs components after Play–pause morph"
 date: 2026-12-10
 added:
   - offline_message_queue
+  - type_the_name_delete_confirmation
 fixed: []

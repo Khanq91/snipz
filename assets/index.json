@@ -1,6 +1,6 @@
 {
   "_generated": true,
-  "_generated_at": "2026-12-10T09:29:09.629328Z",
+  "_generated_at": "2026-12-10T09:39:25.159674Z",
   "_generated_flutter": "3.44.5",
   "_generated_dart": "3.12.2",
   "_generated_remote": "https://github.com/Khanq91/snipz",
@@ -9,7 +9,8 @@
     "title": "Port Lucian Labs components after Play–pause morph",
     "date": "2026-12-10",
     "added": [
-      "offline_message_queue"
+      "offline_message_queue",
+      "type_the_name_delete_confirmation"
     ],
     "fixed": []
   },
@@ -5508,6 +5509,48 @@
       "deps": {},
       "origin": "adapted",
       "source": "https://lucianlabs.dev/uxui-prompt/#207",
+      "author": "Seokwoooo",
+      "license": "MIT",
+      "created": "2026-12-10",
+      "created_flutter": "3.44.5",
+      "created_dart": "3.12.2",
+      "created_deps": {},
+      "platforms_initial": [
+        "android"
+      ],
+      "version": "1.0.0",
+      "latest_known_good": null,
+      "last_verified": null,
+      "status": "verified",
+      "preview": null,
+      "file_count": 1,
+      "test_history": []
+    },
+    {
+      "id": "type_the_name_delete_confirmation",
+      "title": "Type-the-name delete confirmation",
+      "kind": "composite",
+      "tags": [
+        "confirmation",
+        "dialog",
+        "undo",
+        "animation"
+      ],
+      "paint_source": "none",
+      "carriers_verified": [],
+      "carriers_failed": {},
+      "scale_aware": false,
+      "portability": "single_file",
+      "entry": "type_the_name_delete_confirmation.dart",
+      "files": {
+        "type_the_name_delete_confirmation.dart": "entry, public API"
+      },
+      "vendored_from": null,
+      "assets_required": [],
+      "shaders_required": [],
+      "deps": {},
+      "origin": "adapted",
+      "source": "https://lucianlabs.dev/uxui-prompt/#269",
       "author": "Seokwoooo",
       "license": "MIT",
       "created": "2026-12-10",
