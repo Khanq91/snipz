@@ -95,6 +95,7 @@ import 'package:snipz/components/signal_braille/signal_braille_demo.dart';
 import 'package:snipz/components/skeleton_content/skeleton_content_demo.dart';
 import 'package:snipz/components/skeleton_sweep/skeleton_sweep_demo.dart';
 import 'package:snipz/components/snap_rail/snap_rail_demo.dart';
+import 'package:snipz/components/social_sign_in_buttons/social_sign_in_buttons_demo.dart';
 import 'package:snipz/components/spectrum_sweep/spectrum_sweep_demo.dart';
 import 'package:snipz/components/speed_dial_fab/speed_dial_fab_demo.dart';
 import 'package:snipz/components/split_flap_text/split_flap_text_demo.dart';
@@ -214,6 +215,7 @@ final Map<String, ComponentDemo> componentRegistry = <String, ComponentDemo>{
   'skeleton_content': skeletonContentDemo,
   'skeleton_sweep': skeletonSweepDemo,
   'snap_rail': snapRailDemo,
+  'social_sign_in_buttons': socialSignInButtonsDemo,
   'spectrum_sweep': spectrumSweepDemo,
   'speed_dial_fab': speedDialFabDemo,
   'split_flap_text': splitFlapTextDemo,

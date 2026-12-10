@@ -1,10 +1,6 @@
-id: 2026-12-10-lucian-labs-five
-title: "Port five Lucian Labs components"
+id: 2026-12-10-lucian-labs-next-five
+title: "Port the next five Lucian Labs components"
 date: 2026-12-10
 added:
-  - gooey_menu
-  - two_column_testimonial_wall
-  - full_screen_menu_from_the_button
-  - stacking_toasts
-  - sign_in_card_feedback
+  - social_sign_in_buttons
 fixed: []
