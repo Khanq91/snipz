@@ -1,10 +1,6 @@
-id: 2026-12-10-lucian-labs-after-delete-confirmation
-title: "Port five Lucian Labs components after Type-the-name delete confirmation"
+id: 2026-12-10-lucian-labs-after-play-pause-morph
+title: "Port Lucian Labs components after Play–pause morph"
 date: 2026-12-10
 added:
-  - detail_side_panel_from_a_list_row
-  - count_up_site_preloader
-  - liquid_wave_onboarding
-  - vinyl_record_player_card
-  - play_pause_morph
+  - offline_message_queue
 fixed: []

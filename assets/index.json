@@ -1,19 +1,15 @@
 {
   "_generated": true,
-  "_generated_at": "2026-12-10T09:13:24.195609Z",
+  "_generated_at": "2026-12-10T09:29:09.629328Z",
   "_generated_flutter": "3.44.5",
   "_generated_dart": "3.12.2",
   "_generated_remote": "https://github.com/Khanq91/snipz",
   "session": {
-    "id": "2026-12-10-lucian-labs-after-delete-confirmation",
-    "title": "Port five Lucian Labs components after Type-the-name delete confirmation",
+    "id": "2026-12-10-lucian-labs-after-play-pause-morph",
+    "title": "Port Lucian Labs components after Play–pause morph",
     "date": "2026-12-10",
     "added": [
-      "detail_side_panel_from_a_list_row",
-      "count_up_site_preloader",
-      "liquid_wave_onboarding",
-      "vinyl_record_player_card",
-      "play_pause_morph"
+      "offline_message_queue"
     ],
     "fixed": []
   },
@@ -3479,6 +3475,48 @@
       "latest_known_good": null,
       "last_verified": null,
       "status": null,
+      "preview": null,
+      "file_count": 1,
+      "test_history": []
+    },
+    {
+      "id": "offline_message_queue",
+      "title": "Offline message queue",
+      "kind": "composite",
+      "tags": [
+        "chat",
+        "offline",
+        "queue",
+        "animated"
+      ],
+      "paint_source": "none",
+      "carriers_verified": [],
+      "carriers_failed": {},
+      "scale_aware": false,
+      "portability": "single_file",
+      "entry": "offline_message_queue.dart",
+      "files": {
+        "offline_message_queue.dart": "entry, public API"
+      },
+      "vendored_from": null,
+      "assets_required": [],
+      "shaders_required": [],
+      "deps": {},
+      "origin": "adapted",
+      "source": "https://lucianlabs.dev/uxui-prompt/#091",
+      "author": "Seokwoooo",
+      "license": "MIT",
+      "created": "2026-12-10",
+      "created_flutter": "3.44.5",
+      "created_dart": "3.12.2",
+      "created_deps": {},
+      "platforms_initial": [
+        "android"
+      ],
+      "version": "1.0.0",
+      "latest_known_good": null,
+      "last_verified": null,
+      "status": "verified",
       "preview": null,
       "file_count": 1,
       "test_history": []

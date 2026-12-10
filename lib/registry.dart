@@ -78,6 +78,7 @@ import 'package:snipz/components/morphing_popover/morphing_popover_demo.dart';
 import 'package:snipz/components/muzicz_bottom_dock/muzicz_bottom_dock_demo.dart';
 import 'package:snipz/components/neon_glow_pulse/neon_glow_pulse_demo.dart';
 import 'package:snipz/components/notification_slide_in/notification_slide_in_demo.dart';
+import 'package:snipz/components/offline_message_queue/offline_message_queue_demo.dart';
 import 'package:snipz/components/option_wheel/option_wheel_demo.dart';
 import 'package:snipz/components/orbit_spinner/orbit_spinner_demo.dart';
 import 'package:snipz/components/orbital_action_menu/orbital_action_menu_demo.dart';
@@ -209,6 +210,7 @@ final Map<String, ComponentDemo> componentRegistry = <String, ComponentDemo>{
   'muzicz_bottom_dock': muziczBottomDockDemo,
   'neon_glow_pulse': neonGlowPulseDemo,
   'notification_slide_in': notificationSlideInDemo,
+  'offline_message_queue': offlineMessageQueueDemo,
   'option_wheel': optionWheelDemo,
   'orbit_spinner': orbitSpinnerDemo,
   'orbital_action_menu': orbitalActionMenuDemo,
