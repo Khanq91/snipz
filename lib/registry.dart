@@ -88,6 +88,7 @@ import 'package:snipz/components/pixel_card/pixel_card_demo.dart';
 import 'package:snipz/components/pixel_loader/pixel_loader_demo.dart';
 import 'package:snipz/components/pixel_transition/pixel_transition_demo.dart';
 import 'package:snipz/components/pixel_walker/pixel_walker_demo.dart';
+import 'package:snipz/components/play_pause_morph/play_pause_morph_demo.dart';
 import 'package:snipz/components/pull_reveal_refresh/pull_reveal_refresh_demo.dart';
 import 'package:snipz/components/radar_pulse/radar_pulse_demo.dart';
 import 'package:snipz/components/rate_limit_cooldown/rate_limit_cooldown_demo.dart';
@@ -218,6 +219,7 @@ final Map<String, ComponentDemo> componentRegistry = <String, ComponentDemo>{
   'pixel_loader': pixelLoaderDemo,
   'pixel_transition': pixelTransitionDemo,
   'pixel_walker': pixelWalkerDemo,
+  'play_pause_morph': playPauseMorphDemo,
   'pull_reveal_refresh': pullRevealRefreshDemo,
   'radar_pulse': radarPulseDemo,
   'rate_limit_cooldown': rateLimitCooldownDemo,

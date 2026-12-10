@@ -1,6 +1,6 @@
 {
   "_generated": true,
-  "_generated_at": "2026-12-10T09:04:37.468238Z",
+  "_generated_at": "2026-12-10T09:13:24.195609Z",
   "_generated_flutter": "3.44.5",
   "_generated_dart": "3.12.2",
   "_generated_remote": "https://github.com/Khanq91/snipz",
@@ -12,7 +12,8 @@
       "detail_side_panel_from_a_list_row",
       "count_up_site_preloader",
       "liquid_wave_onboarding",
-      "vinyl_record_player_card"
+      "vinyl_record_player_card",
+      "play_pause_morph"
     ],
     "fixed": []
   },
@@ -3939,6 +3940,48 @@
       "latest_known_good": null,
       "last_verified": null,
       "status": null,
+      "preview": null,
+      "file_count": 1,
+      "test_history": []
+    },
+    {
+      "id": "play_pause_morph",
+      "title": "Play–pause morph",
+      "kind": "composite",
+      "tags": [
+        "playback",
+        "morph",
+        "waveform",
+        "animated"
+      ],
+      "paint_source": "none",
+      "carriers_verified": [],
+      "carriers_failed": {},
+      "scale_aware": false,
+      "portability": "single_file",
+      "entry": "play_pause_morph.dart",
+      "files": {
+        "play_pause_morph.dart": "entry, public API"
+      },
+      "vendored_from": null,
+      "assets_required": [],
+      "shaders_required": [],
+      "deps": {},
+      "origin": "adapted",
+      "source": "https://lucianlabs.dev/uxui-prompt/#007",
+      "author": "Seokwoooo",
+      "license": "MIT",
+      "created": "2026-12-10",
+      "created_flutter": "3.44.5",
+      "created_dart": "3.12.2",
+      "created_deps": {},
+      "platforms_initial": [
+        "android"
+      ],
+      "version": "1.0.0",
+      "latest_known_good": null,
+      "last_verified": null,
+      "status": "verified",
       "preview": null,
       "file_count": 1,
       "test_history": []
