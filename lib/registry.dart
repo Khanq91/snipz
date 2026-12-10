@@ -3,6 +3,7 @@
 // and the map entry in alphabetical order. Keep it sorted by id.
 
 import 'package:snipz/components/additive_creature/additive_creature_demo.dart';
+import 'package:snipz/components/airport_autocomplete/airport_autocomplete_demo.dart';
 import 'package:snipz/components/animated_content/animated_content_demo.dart';
 import 'package:snipz/components/aurora_stack/aurora_stack_demo.dart';
 import 'package:snipz/components/before_after/before_after_demo.dart';
@@ -126,6 +127,7 @@ import 'package:snipz/core/component_demo.dart';
 
 final Map<String, ComponentDemo> componentRegistry = <String, ComponentDemo>{
   'additive_creature': additiveCreatureDemo,
+  'airport_autocomplete': airportAutocompleteDemo,
   'animated_content': animatedContentDemo,
   'aurora_stack': auroraStackDemo,
   'before_after': beforeAfterDemo,

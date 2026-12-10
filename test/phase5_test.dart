@@ -86,11 +86,14 @@ Future<void> _openDetail(WidgetTester tester, String id) async {
   await tester.scrollUntilVisible(
     tile,
     500,
-    scrollable: find.descendant(
-      of: find.byType(GridView).first,
-      matching: find.byType(Scrollable),
-    ).first,
+    scrollable: find
+        .descendant(
+          of: find.byType(GridView).first,
+          matching: find.byType(Scrollable),
+        )
+        .first,
   );
+  await tester.pump();
   await tester.tap(tile);
   await tester.pump(const Duration(milliseconds: 400));
   await tester.pump();
