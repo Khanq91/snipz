@@ -1,15 +1,15 @@
 {
   "_generated": true,
-  "_generated_at": "2026-12-10T06:51:29.877697Z",
+  "_generated_at": "2026-12-10T07:05:02.713577Z",
   "_generated_flutter": "3.44.5",
   "_generated_dart": "3.12.2",
   "_generated_remote": "https://github.com/Khanq91/snipz",
   "session": {
-    "id": "2026-12-10-morphing-popover",
-    "title": "Add Morphing popover to the Gallery",
+    "id": "2026-12-10-lucian-labs-five",
+    "title": "Port five Lucian Labs components",
     "date": "2026-12-10",
     "added": [
-      "morphing_popover"
+      "gooey_menu"
     ],
     "fixed": []
   },
@@ -2103,6 +2103,48 @@
           "note": "initial: analyze + tests clean"
         }
       ]
+    },
+    {
+      "id": "gooey_menu",
+      "title": "Gooey menu",
+      "kind": "composite",
+      "tags": [
+        "menu",
+        "buttons",
+        "gooey",
+        "animated"
+      ],
+      "paint_source": "none",
+      "carriers_verified": [],
+      "carriers_failed": {},
+      "scale_aware": false,
+      "portability": "single_file",
+      "entry": "gooey_menu.dart",
+      "files": {
+        "gooey_menu.dart": "entry, public API"
+      },
+      "vendored_from": null,
+      "assets_required": [],
+      "shaders_required": [],
+      "deps": {},
+      "origin": "adapted",
+      "source": "https://lucianlabs.dev/uxui-prompt/#460",
+      "author": "Seokwoooo",
+      "license": "MIT",
+      "created": "2026-12-10",
+      "created_flutter": "3.44.5",
+      "created_dart": "3.12.2",
+      "created_deps": {},
+      "platforms_initial": [
+        "android"
+      ],
+      "version": "1.0.0",
+      "latest_known_good": null,
+      "last_verified": null,
+      "status": "verified",
+      "preview": null,
+      "file_count": 1,
+      "test_history": []
     },
     {
       "id": "gradient_shimmer_text",

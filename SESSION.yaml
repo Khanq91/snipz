@@ -1,6 +1,6 @@
-id: 2026-12-10-morphing-popover
-title: "Add Morphing popover to the Gallery"
+id: 2026-12-10-lucian-labs-five
+title: "Port five Lucian Labs components"
 date: 2026-12-10
 added:
-  - morphing_popover
+  - gooey_menu
 fixed: []
