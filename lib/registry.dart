@@ -85,6 +85,7 @@ import 'package:snipz/components/pull_reveal_refresh/pull_reveal_refresh_demo.da
 import 'package:snipz/components/radar_pulse/radar_pulse_demo.dart';
 import 'package:snipz/components/rate_limit_cooldown/rate_limit_cooldown_demo.dart';
 import 'package:snipz/components/reveal_list/reveal_list_demo.dart';
+import 'package:snipz/components/rocket_back_to_top_button/rocket_back_to_top_button_demo.dart';
 import 'package:snipz/components/scramble_text/scramble_text_demo.dart';
 import 'package:snipz/components/scroll_expand/scroll_expand_demo.dart';
 import 'package:snipz/components/shape_morph/shape_morph_demo.dart';
@@ -205,6 +206,7 @@ final Map<String, ComponentDemo> componentRegistry = <String, ComponentDemo>{
   'radar_pulse': radarPulseDemo,
   'rate_limit_cooldown': rateLimitCooldownDemo,
   'reveal_list': revealListDemo,
+  'rocket_back_to_top_button': rocketBackToTopButtonDemo,
   'scramble_text': scrambleTextDemo,
   'scroll_expand': scrollExpandDemo,
   'shape_morph': shapeMorphDemo,

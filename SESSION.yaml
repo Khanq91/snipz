@@ -3,4 +3,5 @@ title: "Port the next five Lucian Labs components"
 date: 2026-12-10
 added:
   - social_sign_in_buttons
+  - rocket_back_to_top_button
 fixed: []

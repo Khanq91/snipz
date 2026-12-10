@@ -1,6 +1,6 @@
 {
   "_generated": true,
-  "_generated_at": "2026-12-10T07:30:03.052273Z",
+  "_generated_at": "2026-12-10T07:44:23.169333Z",
   "_generated_flutter": "3.44.5",
   "_generated_dart": "3.12.2",
   "_generated_remote": "https://github.com/Khanq91/snipz",
@@ -9,7 +9,8 @@
     "title": "Port the next five Lucian Labs components",
     "date": "2026-12-10",
     "added": [
-      "social_sign_in_buttons"
+      "social_sign_in_buttons",
+      "rocket_back_to_top_button"
     ],
     "fixed": []
   },
@@ -3816,6 +3817,48 @@
       "latest_known_good": null,
       "last_verified": null,
       "status": null,
+      "preview": null,
+      "file_count": 1,
+      "test_history": []
+    },
+    {
+      "id": "rocket_back_to_top_button",
+      "title": "Rocket back-to-top button",
+      "kind": "composite",
+      "tags": [
+        "scroll",
+        "navigation",
+        "progress",
+        "animated"
+      ],
+      "paint_source": "none",
+      "carriers_verified": [],
+      "carriers_failed": {},
+      "scale_aware": false,
+      "portability": "single_file",
+      "entry": "rocket_back_to_top_button.dart",
+      "files": {
+        "rocket_back_to_top_button.dart": "entry, public API"
+      },
+      "vendored_from": null,
+      "assets_required": [],
+      "shaders_required": [],
+      "deps": {},
+      "origin": "adapted",
+      "source": "https://lucianlabs.dev/uxui-prompt/#343",
+      "author": "Seokwoooo",
+      "license": "MIT",
+      "created": "2026-12-10",
+      "created_flutter": "3.44.5",
+      "created_dart": "3.12.2",
+      "created_deps": {},
+      "platforms_initial": [
+        "android"
+      ],
+      "version": "1.0.0",
+      "latest_known_good": null,
+      "last_verified": null,
+      "status": "verified",
       "preview": null,
       "file_count": 1,
       "test_history": []
