@@ -1,15 +1,15 @@
 {
   "_generated": true,
-  "_generated_at": "2026-12-07T07:27:13.265809Z",
+  "_generated_at": "2026-12-10T06:13:47.495823Z",
   "_generated_flutter": "3.44.5",
   "_generated_dart": "3.12.2",
   "_generated_remote": "https://github.com/Khanq91/snipz",
   "session": {
-    "id": "2026-12-07-wallpaper-studio",
-    "title": "Add Wallpaper Studio to the Gallery",
-    "date": "2026-12-07",
+    "id": "2026-12-10-day-night-toggle",
+    "title": "Add Day–Night Toggle to the Gallery",
+    "date": "2026-12-10",
     "added": [
-      "wallpaper_studio"
+      "day_night_toggle"
     ],
     "fixed": []
   },
@@ -1265,6 +1265,51 @@
       "status": null,
       "preview": null,
       "file_count": 10,
+      "test_history": []
+    },
+    {
+      "id": "day_night_toggle",
+      "title": "Day–Night Toggle",
+      "kind": "composite",
+      "tags": [
+        "theme",
+        "dark-mode",
+        "switch",
+        "toggle",
+        "animated",
+        "sun",
+        "moon"
+      ],
+      "paint_source": "none",
+      "carriers_verified": [],
+      "carriers_failed": {},
+      "scale_aware": false,
+      "portability": "single_file",
+      "entry": "day_night_toggle.dart",
+      "files": {
+        "day_night_toggle.dart": "entry, controlled switch and canvas rendering"
+      },
+      "vendored_from": null,
+      "assets_required": [],
+      "shaders_required": [],
+      "deps": {},
+      "origin": "adapted",
+      "source": "https://lucianlabs.dev/uxui-prompt/#447",
+      "author": "Seokwoooo",
+      "license": "MIT",
+      "created": "2026-12-10",
+      "created_flutter": "3.44.5",
+      "created_dart": "3.12.2",
+      "created_deps": {},
+      "platforms_initial": [
+        "android"
+      ],
+      "version": "1.0.0",
+      "latest_known_good": null,
+      "last_verified": null,
+      "status": null,
+      "preview": null,
+      "file_count": 1,
       "test_history": []
     },
     {

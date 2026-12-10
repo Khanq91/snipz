@@ -1,6 +1,6 @@
-id: 2026-12-07-wallpaper-studio
-title: "Add Wallpaper Studio to the Gallery"
-date: 2026-12-07
+id: 2026-12-10-day-night-toggle
+title: "Add Day–Night Toggle to the Gallery"
+date: 2026-12-10
 added:
-  - wallpaper_studio
+  - day_night_toggle
 fixed: []
