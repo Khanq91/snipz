@@ -24,6 +24,7 @@ import 'package:snipz/components/calm_sleep/calm_sleep_demo.dart';
 import 'package:snipz/components/calm_streak/calm_streak_demo.dart';
 import 'package:snipz/components/calm_welcome/calm_welcome_demo.dart';
 import 'package:snipz/components/card_resize/card_resize_demo.dart';
+import 'package:snipz/components/cart_drawer_with_free_shipping_bar/cart_drawer_with_free_shipping_bar_demo.dart';
 import 'package:snipz/components/choice_chips/choice_chips_demo.dart';
 import 'package:snipz/components/claude_thinking/claude_thinking_demo.dart';
 import 'package:snipz/components/confetti_burst/confetti_burst_demo.dart';
@@ -146,6 +147,7 @@ final Map<String, ComponentDemo> componentRegistry = <String, ComponentDemo>{
   'calm_streak': calmStreakDemo,
   'calm_welcome': calmWelcomeDemo,
   'card_resize': cardResizeDemo,
+  'cart_drawer_with_free_shipping_bar': cartDrawerWithFreeShippingBarDemo,
   'choice_chips': choiceChipsDemo,
   'claude_thinking': claudeThinkingDemo,
   'confetti_burst': confettiBurstDemo,
