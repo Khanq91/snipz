@@ -1,6 +1,6 @@
 {
   "_generated": true,
-  "_generated_at": "2026-12-10T08:15:29.669424Z",
+  "_generated_at": "2026-12-10T08:22:15.807789Z",
   "_generated_flutter": "3.44.5",
   "_generated_dart": "3.12.2",
   "_generated_remote": "https://github.com/Khanq91/snipz",
@@ -14,7 +14,8 @@
       "blur_up_photo_loading",
       "cart_drawer_with_free_shipping_bar",
       "airport_autocomplete",
-      "thumbnail_to_lightbox_zoom"
+      "thumbnail_to_lightbox_zoom",
+      "filter_and_reflow_gallery"
     ],
     "fixed": []
   },
@@ -1951,6 +1952,48 @@
       "latest_known_good": null,
       "last_verified": null,
       "status": null,
+      "preview": null,
+      "file_count": 1,
+      "test_history": []
+    },
+    {
+      "id": "filter_and_reflow_gallery",
+      "title": "Filter-and-reflow gallery",
+      "kind": "composite",
+      "tags": [
+        "filter",
+        "gallery",
+        "grid",
+        "animated"
+      ],
+      "paint_source": "none",
+      "carriers_verified": [],
+      "carriers_failed": {},
+      "scale_aware": false,
+      "portability": "single_file",
+      "entry": "filter_and_reflow_gallery.dart",
+      "files": {
+        "filter_and_reflow_gallery.dart": "entry, public API"
+      },
+      "vendored_from": null,
+      "assets_required": [],
+      "shaders_required": [],
+      "deps": {},
+      "origin": "adapted",
+      "source": "https://lucianlabs.dev/uxui-prompt/#292",
+      "author": "Seokwoooo",
+      "license": "MIT",
+      "created": "2026-12-10",
+      "created_flutter": "3.44.5",
+      "created_dart": "3.12.2",
+      "created_deps": {},
+      "platforms_initial": [
+        "android"
+      ],
+      "version": "1.0.0",
+      "latest_known_good": null,
+      "last_verified": null,
+      "status": "verified",
       "preview": null,
       "file_count": 1,
       "test_history": []

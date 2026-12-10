@@ -44,6 +44,7 @@ import 'package:snipz/components/equalizer_bars/equalizer_bars_demo.dart';
 import 'package:snipz/components/error_shake/error_shake_demo.dart';
 import 'package:snipz/components/expanding_search/expanding_search_demo.dart';
 import 'package:snipz/components/faulty_terminal/faulty_terminal_demo.dart';
+import 'package:snipz/components/filter_and_reflow_gallery/filter_and_reflow_gallery_demo.dart';
 import 'package:snipz/components/firefly_swarm/firefly_swarm_demo.dart';
 import 'package:snipz/components/flick_feed/flick_feed_demo.dart';
 import 'package:snipz/components/flip_grid/flip_grid_demo.dart';
@@ -169,6 +170,7 @@ final Map<String, ComponentDemo> componentRegistry = <String, ComponentDemo>{
   'error_shake': errorShakeDemo,
   'expanding_search': expandingSearchDemo,
   'faulty_terminal': faultyTerminalDemo,
+  'filter_and_reflow_gallery': filterAndReflowGalleryDemo,
   'firefly_swarm': fireflySwarmDemo,
   'flick_feed': flickFeedDemo,
   'flip_grid': flipGridDemo,
