@@ -8,6 +8,7 @@ import 'package:snipz/components/aurora_stack/aurora_stack_demo.dart';
 import 'package:snipz/components/before_after/before_after_demo.dart';
 import 'package:snipz/components/bloub_bot/bloub_bot_demo.dart';
 import 'package:snipz/components/blur_text/blur_text_demo.dart';
+import 'package:snipz/components/blur_up_photo_loading/blur_up_photo_loading_demo.dart';
 import 'package:snipz/components/bounce_cards/bounce_cards_demo.dart';
 import 'package:snipz/components/bouncing_ball/bouncing_ball_demo.dart';
 import 'package:snipz/components/breathing_orb/breathing_orb_demo.dart';
@@ -129,6 +130,7 @@ final Map<String, ComponentDemo> componentRegistry = <String, ComponentDemo>{
   'before_after': beforeAfterDemo,
   'bloub_bot': bloubBotDemo,
   'blur_text': blurTextDemo,
+  'blur_up_photo_loading': blurUpPhotoLoadingDemo,
   'bounce_cards': bounceCardsDemo,
   'bouncing_ball': bouncingBallDemo,
   'breathing_orb': breathingOrbDemo,
