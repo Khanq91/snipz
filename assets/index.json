@@ -1,6 +1,6 @@
 {
   "_generated": true,
-  "_generated_at": "2026-12-10T08:34:34.081479Z",
+  "_generated_at": "2026-12-10T08:44:26.976408Z",
   "_generated_flutter": "3.44.5",
   "_generated_dart": "3.12.2",
   "_generated_remote": "https://github.com/Khanq91/snipz",
@@ -9,7 +9,8 @@
     "title": "Port five Lucian Labs components after Type-the-name delete confirmation",
     "date": "2026-12-10",
     "added": [
-      "detail_side_panel_from_a_list_row"
+      "detail_side_panel_from_a_list_row",
+      "count_up_site_preloader"
     ],
     "fixed": []
   },
@@ -1392,6 +1393,48 @@
       "status": null,
       "preview": null,
       "file_count": 10,
+      "test_history": []
+    },
+    {
+      "id": "count_up_site_preloader",
+      "title": "Count-up site preloader",
+      "kind": "composite",
+      "tags": [
+        "preloader",
+        "progress",
+        "hero",
+        "animated"
+      ],
+      "paint_source": "none",
+      "carriers_verified": [],
+      "carriers_failed": {},
+      "scale_aware": false,
+      "portability": "single_file",
+      "entry": "count_up_site_preloader.dart",
+      "files": {
+        "count_up_site_preloader.dart": "entry, public API"
+      },
+      "vendored_from": null,
+      "assets_required": [],
+      "shaders_required": [],
+      "deps": {},
+      "origin": "adapted",
+      "source": "https://lucianlabs.dev/uxui-prompt/#256",
+      "author": "Seokwoooo",
+      "license": "MIT",
+      "created": "2026-12-10",
+      "created_flutter": "3.44.5",
+      "created_dart": "3.12.2",
+      "created_deps": {},
+      "platforms_initial": [
+        "android"
+      ],
+      "version": "1.0.0",
+      "latest_known_good": null,
+      "last_verified": null,
+      "status": "verified",
+      "preview": null,
+      "file_count": 1,
       "test_history": []
     },
     {
