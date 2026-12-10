@@ -1,12 +1,6 @@
-id: 2026-12-10-lucian-labs-next-five
-title: "Port the next five Lucian Labs components"
+id: 2026-12-10-lucian-labs-after-delete-confirmation
+title: "Port five Lucian Labs components after Type-the-name delete confirmation"
 date: 2026-12-10
 added:
-  - social_sign_in_buttons
-  - rocket_back_to_top_button
-  - blur_up_photo_loading
-  - cart_drawer_with_free_shipping_bar
-  - airport_autocomplete
-  - thumbnail_to_lightbox_zoom
-  - filter_and_reflow_gallery
+  - detail_side_panel_from_a_list_row
 fixed: []

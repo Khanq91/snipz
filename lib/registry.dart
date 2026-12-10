@@ -34,6 +34,7 @@ import 'package:snipz/components/copy_button/copy_button_demo.dart';
 import 'package:snipz/components/coucou_mochi/coucou_mochi_demo.dart';
 import 'package:snipz/components/day_night_toggle/day_night_toggle_demo.dart';
 import 'package:snipz/components/depth_page_transition/depth_page_transition_demo.dart';
+import 'package:snipz/components/detail_side_panel_from_a_list_row/detail_side_panel_from_a_list_row_demo.dart';
 import 'package:snipz/components/dither/dither_demo.dart';
 import 'package:snipz/components/dock/dock_demo.dart';
 import 'package:snipz/components/drum_clock/drum_clock_demo.dart';
@@ -160,6 +161,7 @@ final Map<String, ComponentDemo> componentRegistry = <String, ComponentDemo>{
   'coucou_mochi': coucouMochiDemo,
   'day_night_toggle': dayNightToggleDemo,
   'depth_page_transition': depthPageTransitionDemo,
+  'detail_side_panel_from_a_list_row': detailSidePanelFromAListRowDemo,
   'dither': ditherDemo,
   'dock': dockDemo,
   'drum_clock': drumClockDemo,

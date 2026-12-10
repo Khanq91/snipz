@@ -1,21 +1,15 @@
 {
   "_generated": true,
-  "_generated_at": "2026-12-10T08:22:15.807789Z",
+  "_generated_at": "2026-12-10T08:34:34.081479Z",
   "_generated_flutter": "3.44.5",
   "_generated_dart": "3.12.2",
   "_generated_remote": "https://github.com/Khanq91/snipz",
   "session": {
-    "id": "2026-12-10-lucian-labs-next-five",
-    "title": "Port the next five Lucian Labs components",
+    "id": "2026-12-10-lucian-labs-after-delete-confirmation",
+    "title": "Port five Lucian Labs components after Type-the-name delete confirmation",
     "date": "2026-12-10",
     "added": [
-      "social_sign_in_buttons",
-      "rocket_back_to_top_button",
-      "blur_up_photo_loading",
-      "cart_drawer_with_free_shipping_bar",
-      "airport_autocomplete",
-      "thumbnail_to_lightbox_zoom",
-      "filter_and_reflow_gallery"
+      "detail_side_panel_from_a_list_row"
     ],
     "fixed": []
   },
@@ -1499,6 +1493,48 @@
           "note": "Flutter widget tests: push/pop, retained background, reduced motion, isolated demo, thumbnail and scrub passed; analyzer clean. No Android device visual review yet."
         }
       ]
+    },
+    {
+      "id": "detail_side_panel_from_a_list_row",
+      "title": "Detail side panel from a list row",
+      "kind": "composite",
+      "tags": [
+        "drawer",
+        "customers",
+        "keyboard",
+        "animated"
+      ],
+      "paint_source": "none",
+      "carriers_verified": [],
+      "carriers_failed": {},
+      "scale_aware": false,
+      "portability": "single_file",
+      "entry": "detail_side_panel_from_a_list_row.dart",
+      "files": {
+        "detail_side_panel_from_a_list_row.dart": "entry, public API"
+      },
+      "vendored_from": null,
+      "assets_required": [],
+      "shaders_required": [],
+      "deps": {},
+      "origin": "adapted",
+      "source": "https://lucianlabs.dev/uxui-prompt/#273",
+      "author": "Seokwoooo",
+      "license": "MIT",
+      "created": "2026-12-10",
+      "created_flutter": "3.44.5",
+      "created_dart": "3.12.2",
+      "created_deps": {},
+      "platforms_initial": [
+        "android"
+      ],
+      "version": "1.0.0",
+      "latest_known_good": null,
+      "last_verified": null,
+      "status": "verified",
+      "preview": null,
+      "file_count": 1,
+      "test_history": []
     },
     {
       "id": "dither",
